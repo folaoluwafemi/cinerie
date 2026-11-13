@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie chair variations, round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#120C0A;--surface:#1A1210;--line:#2F211C;--ink:#ECE4DD;--graphite:#A0948B;--primary:#E2512C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font-weight:600;font-size:clamp(28px,5vw,38px);margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--graphite);max-width:660px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.big{height:190px;display:grid;place-items:center;color:var(--primary);position:relative}
+.big svg{height:130px;width:auto;max-width:90%}
+.big .guide{position:absolute;top:30px;bottom:30px;border-left:1px dashed #5a4640;border-right:1px dashed #5a4640;pointer-events:none}
+.tests{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.tests .circ{display:flex;gap:10px;align-items:center;color:var(--primary)}
+.tests .circ svg.a{width:64px;height:64px}.tests .circ svg.b{width:28px;height:28px}
+.lock{display:flex;align-items:flex-end;font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.lock svg.i{display:block;margin:0 .02em;color:var(--ink)}
+.txt{padding:12px 16px 16px}
+.txt b{display:block;font-size:17px}
+.txt span{color:var(--graphite);font-size:14px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Same width, thin base</h1>
+  <p class="lead">Rules this round: the base is never wider than the chair itself (dashed lines show the full width), the base stays thin, and no side profile. Everything is 28 units wide; only the shape underneath changes.</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+function back(x,y,w,h,r,split,o={}){
+  const gap=o.gap??2.4, bow=o.bow??3.2, rb=o.rb??3, mid=x+w/2, sy=y+split;
+  const up=`M${x} ${sy}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${sy}Q${mid} ${sy+bow*2} ${x} ${sy}Z`;
+  const lo=`M${x} ${sy+gap}Q${mid} ${sy+gap+bow*2} ${x+w} ${sy+gap}V${y+h-rb}a${rb} ${rb} 0 0 1 ${-rb} ${rb}H${x+rb}a${rb} ${rb} 0 0 1 ${-rb} ${-rb}Z`;
+  return `<path d="${up}"/><path d="${lo}"/>`;
+}
+const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const poly=(pts,sw)=>`<polygon points="${pts}" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" fill="currentColor"/>`;
+const W=28;
+
+const V=[
+{n:'Same width',tag:'1',h:38,note:'Back and cushion are exactly the same width, cushion about 5 units thick. The plainest answer to your note.',
+ svg:back(0,0,W,30,12,12)+R(0,33,W,5.5,2.75)},
+{n:'Flared a touch',tag:'2',h:38,note:'The cushion is a trapezoid that only reaches the full width at its front edge, so it reads as a seat in perspective without growing wider.',
+ svg:back(0,0,W,30,12,12)+poly('5 34.2,23 34.2,27 37.2,1 37.2',2)},
+{n:'Tapered back',tag:'3',h:38,note:'The back narrows towards the top like a real cinema seat; the cushion keeps the full width.',
+ svg:poly('8 2.5,20 2.5,22.5 12,5.5 12',4)+poly('4.2 17,23.8 17,26 28.4,2 28.4',4)+R(0,32,W,6,3)},
+{n:'Little feet',tag:'4',h:42,note:'Same width throughout, plus two short feet tucked inside it. Feet say furniture fastest.',
+ svg:back(0,0,W,26,12,10)+R(0,29,W,6,3)+R(3,36.5,4.5,5.5,2.2)+R(20.5,36.5,4.5,5.5,2.2)},
+{n:'Curved cushion',tag:'5',h:38,note:'The cushion bows downwards, echoing the crease above it, so the two curves feel like one object.',
+ svg:back(0,0,W,29,12,11)+`<path d="M1.5 32.5Q14 38.5 26.5 32.5L26 36Q14 42 2 36Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`},
+{n:'Side nubs',tag:'6',h:39,note:'Small armrest nubs sit inside the same width, with the back slightly narrower. Closest to an armchair, so likely to be unwelcome, but it is the clearest chair.',
+ svg:back(4.4,0,19.2,28,9,11)+R(0,20,3.2,12,1.6)+R(24.8,20,3.2,12,1.6)+R(0,34,W,5,2.5)},
+{n:'Squarer shoulders',tag:'7',h:37,note:'The back is less bullet-shaped: smaller top radius, flatter shoulders. Takes away the microphone feel without touching the base.',
+ svg:back(0,0,W,28,8,11)+R(0,31,W,6,3)},
+{n:'Low and wide',tag:'8',h:31,note:'A squat proportion: shorter back, thin cushion. Reads as a cinema seat rather than a pillar.',
+ svg:back(0,0,W,21,10,8)+R(0,24,W,6.5,3.2)}
+];
+
+const big=v=>`<svg viewBox="-6 -6 ${W+12} ${v.h+12}" fill="currentColor">${v.svg}</svg>`;
+let id=0;
+const circ=(v,cls)=>{const s=Math.min(34/W,38/v.h), tx=32-W*s/2, ty=32-v.h*s/2, m='k'+(id++);
+  return `<svg class="${cls}" viewBox="0 0 64 64" fill="currentColor"><defs><mask id="${m}"><rect width="64" height="64" fill="#fff"/><g fill="#000" transform="translate(${tx} ${ty}) scale(${s})">${v.svg}</g></mask></defs><circle cx="32" cy="32" r="30" mask="url(#${m})"/></svg>`};
+const chairI=v=>{const H=v.h+16, em=H/56*.78;
+  return `<svg class="i" viewBox="-1 -15 ${W+2} ${H}" style="height:${em}em;width:${em*(W+2)/H}em" fill="currentColor"><circle cx="${W/2}" cy="-8" r="5.4" style="fill:var(--primary)"/>${v.svg}</svg>`};
+
+document.getElementById('grid').innerHTML=V.map(v=>`
+<div class="card">
+  <div class="big">${big(v)}</div>
+  <div class="tests"><div class="circ">${circ(v,'a')}${circ(v,'b')}</div><div class="lock">c${chairI(v)}nerie</div></div>
+  <div class="txt"><div class="tag">${v.tag}</div><b>${v.n}</b><span>${v.note}</span></div>
+</div>`).join('');
+
+// dashed guide lines marking the full chair width
+requestAnimationFrame(()=>document.querySelectorAll('.big').forEach(b=>{
+  const s=b.querySelector('svg').getBoundingClientRect(), vb=s.width/(W+12), g=document.createElement('div');
+  g.className='guide'; g.style.width=(W*vb)+'px'; b.appendChild(g);
+}));
+</script>
+</body>
+</html>

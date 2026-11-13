@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinerie UI design system</title>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&family=Funnel+Sans:wght@300..800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* tokens: mirror tokens.ts. Neutral roles come from the grayscale; dark = mirrored step (12 - n). */
+:root{--n0:#FFFFFF;--n1:#F6F6F6;--n2:#EBEBEB;--n3:#DCDCDC;--n4:#C4C4C4;--n5:#A0A0A0;--n6:#7A7A7A;--n7:#5C5C5C;--n8:#3F3F3F;--n9:#2A2A2A;--n10:#1A1A1A;--n11:#0D0D0D;--n12:#000000;
+ --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;
+ --f-head:'Radio Canada Big',system-ui,sans-serif;--f-body:'Funnel Sans',system-ui,sans-serif;--f-mono:'Fragment Mono',ui-monospace,monospace}
+:root,[data-theme="dark"]{
+ --bg:var(--n12);--surface:var(--n11);--raised:var(--n10);--border:var(--n9);--border-strong:var(--n8);--disabled:var(--n7);--outline:var(--n6);--muted:var(--n5);--text:var(--n1);
+ --primary:#E2512C;--on-primary:#0D0D0D;--primary-text:#EE6A43;--primary-subtle:#2A140D;--success:#5DB27C;--danger:#F0838A;--overlay:rgba(0,0,0,.6)}
+[data-theme="light"]{
+ --bg:var(--n0);--surface:var(--n1);--raised:var(--n2);--border:var(--n3);--border-strong:var(--n4);--disabled:var(--n5);--outline:var(--n6);--muted:var(--n7);--text:var(--n11);
+ --primary:#C2431F;--on-primary:#FFFFFF;--primary-text:#B03A18;--primary-subtle:#FDEBE4;--success:#2A7248;--danger:#B3363F;--overlay:rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/24px var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.h1{font:600 34px/38px var(--f-head);letter-spacing:-.02em;margin:0 0 8px}
+.h2{font:600 22px/28px var(--f-head);letter-spacing:-.01em;margin:56px 0 4px}
+.h3{font:600 15px/20px var(--f-head);margin:0 0 10px}
+.lead{color:var(--muted);max-width:680px;margin:0 0 20px}
+.mono-l{font:11px/14px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.note{color:var(--muted);font-size:14px;line-height:20px;margin-top:10px}
+.rules{margin:0;padding-left:18px;color:var(--muted)}
+.rules li{margin:4px 0}.rules b{color:var(--text);font-weight:600}
+i.ph,i.ph-fill{font-size:20px;line-height:1;display:inline-block;vertical-align:middle}
+
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw div{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;font:11px/14px var(--f-mono)}
+.sw i{display:block;height:44px;font-style:normal}
+.sw span{display:block;padding:6px 8px;background:var(--surface);color:var(--muted)}
+.sw b{display:block;color:var(--text);font-weight:400}
+
+/* type */
+.tscale>div{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--border);padding:8px 0}
+.tscale .k{width:90px;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r-md);font:600 16px/1 var(--f-body);height:44px;padding:0 18px;cursor:pointer;color:var(--text);background:transparent;transition:transform .12s,background .12s}
+.btn:active,.btn.pressed{transform:scale(.98)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}.btn.lg{height:52px;padding:0 24px}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary.pressed{background:color-mix(in srgb,var(--primary) 86%,#000)}
+.btn.secondary{background:var(--raised);border-color:var(--border-strong)}
+.btn.ghost{color:var(--text)}.btn.ghost.pressed{background:var(--raised)}
+.btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.btn.disabled{opacity:1;background:var(--raised);color:var(--disabled);border-color:var(--border);cursor:not-allowed}
+.btn.loading .sp{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.ib{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:var(--r-md);border:1px solid var(--border-strong);background:var(--raised);color:var(--text)}
+.ib.plain{background:transparent;border-color:transparent;color:var(--muted)}
+.ib.lit{color:var(--primary-text);border-color:color-mix(in srgb,var(--primary) 50%,transparent);background:var(--primary-subtle)}
+
+/* inputs */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:600 14px/20px var(--f-body)}
+.inp{height:44px;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-md);padding:0 14px;color:var(--text);font:400 16px var(--f-body);display:flex;align-items:center;gap:10px;width:100%}
+.inp span{color:var(--muted)}
+.inp.focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 25%,transparent)}
+.inp.err{border-color:var(--danger)}.inp.dis{background:var(--bg);border-color:var(--border);color:var(--disabled)}
+.inp i{color:var(--muted)}
+.ta{min-height:96px;align-items:flex-start;padding:12px 14px;line-height:24px}
+.help{font-size:13px;line-height:18px;color:var(--muted);display:flex;justify-content:space-between}.help.err{color:var(--danger)}
+
+/* chips, badges, tabs */
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted);font:600 14px var(--f-body);background:transparent}
+.chip.on{background:var(--primary-subtle);color:var(--primary-text);border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--raised);border:1px solid var(--border);font:12px var(--f-mono);color:var(--muted)}
+.badge.hot{background:var(--primary);border-color:transparent;color:var(--on-primary)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:3px;gap:2px}
+.seg span{padding:7px 16px;border-radius:9px;font:600 14px var(--f-body);color:var(--muted)}
+.seg span.on{background:var(--raised);color:var(--text);box-shadow:0 0 0 1px var(--border-strong)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--border)}
+.tabs span{padding:10px 0;font:600 15px var(--f-body);color:var(--muted);position:relative}
+.tabs span.on{color:var(--text)}.tabs span.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--primary)}
+
+/* switch, checkbox */
+.sw2{width:46px;height:28px;border-radius:999px;background:var(--outline);position:relative}
+.sw2:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--raised);transition:left .18s}
+.sw2.on{background:var(--primary)}.sw2.on:after{left:21px;background:var(--on-primary)}.sw2:after{background:var(--bg)}
+.cb{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--outline);display:grid;place-items:center;color:var(--on-primary)}
+.cb.on{background:var(--primary);border-color:var(--primary)}
+
+/* poster */
+.poster{aspect-ratio:2/3;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);background:var(--raised);position:relative}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster.lit{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.pcard{display:flex;flex-direction:column;gap:8px}
+.pcard .t{font:600 15px/20px var(--f-body)}.pcard .m{font:12px/16px var(--f-mono);color:var(--muted)}
+.poster .tag{position:absolute;left:8px;top:8px;background:var(--primary);color:var(--on-primary);font:600 11px var(--f-body);padding:3px 8px;border-radius:999px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* title row */
+.trow{display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--r-md);border:1px solid transparent}
+.trow.sel{background:var(--primary-subtle);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.trow .p{width:44px;flex:none;aspect-ratio:2/3;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.trow .p img{width:100%;height:100%;object-fit:cover}
+.trow .x{flex:1;min-width:0}.trow .x b{display:block;font:600 16px/22px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .x span{font:12px/16px var(--f-mono);color:var(--muted)}
+
+/* shelf header */
+.sh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.sh .l{font:600 30px/1 var(--f-head);letter-spacing:-.02em}.sh .g{font:600 17px var(--f-head)}.sh .c{margin-left:auto;font:12px var(--f-mono);color:var(--muted)}
+
+/* goal */
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden}.bar i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.stat b{display:block;font:400 28px/32px var(--f-mono)}.stat span{font:11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+
+/* neutral poster placeholder (UI sheet shows no real artwork) */
+.pp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;background:linear-gradient(165deg,color-mix(in srgb,var(--text) calc(var(--t,8)*1%),var(--bg)),color-mix(in srgb,var(--text) calc(var(--t,8)*0.45%),var(--bg)))}
+.pp i{font-size:26px;color:var(--muted)}
+.pp span{font:600 13px/16px var(--f-head);color:var(--text);letter-spacing:-.005em}
+.trow .p{position:relative}.trow .pp{padding:0}.trow .pp i{font-size:18px}.trow .pp span{display:none}
+.trow .x span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* empty states */
+.es3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.es{border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--bg)}
+.es .ico{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);display:grid;place-items:center;margin-bottom:8px}
+.es .ico i{font-size:26px;color:var(--text)}
+.es .ico.ok{background:var(--primary-subtle);border-color:color-mix(in srgb,var(--primary) 40%,transparent)}.es .ico.ok i{color:var(--primary-text)}
+.es b{font:600 18px/24px var(--f-head);letter-spacing:-.01em}.es p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:20px;max-width:26ch}
+/* inline reason prompt */
+.inl{border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);border-radius:var(--r-md);background:var(--primary-subtle);overflow:hidden}
+.inl .top{display:flex;gap:12px;align-items:center;padding:10px}
+.inl .body{background:var(--surface);border-top:1px solid var(--border);padding:14px;display:flex;flex-direction:column;gap:10px}
+.inl .body label{font:600 15px/20px var(--f-head)}
+/* misc */
+.toast{display:flex;align-items:center;gap:12px;background:var(--raised);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast i{color:var(--success)}.toast.err i{color:var(--danger)}.toast .a{margin-left:auto;font-weight:600;color:var(--primary-text);font-size:14px}
+.sheet-wrap{background:var(--overlay);border-radius:var(--r-lg);padding:40px 16px 0;display:flex;align-items:flex-end;height:280px;overflow:hidden}
+.sheet{width:100%;background:var(--surface);border:1px solid var(--border);border-bottom:0;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:10px 18px 22px;display:flex;flex-direction:column;gap:12px}
+.grab{width:40px;height:4px;border-radius:999px;background:var(--border-strong);margin:0 auto 4px}
+.empty{text-align:center;padding:26px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+
+.empty b{font:600 18px var(--f-head)}.empty span{color:var(--muted);max-width:30ch}
+.av{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:var(--raised);border:1px solid var(--border-strong);font:600 14px var(--f-body);color:var(--text)}
+.av.sm{width:28px;height:28px;font-size:11px}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--raised),var(--border),var(--raised));background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px}
+.dash{border:1px dashed var(--border-strong);border-radius:var(--r-lg);padding:16px;color:var(--muted)}
+.themebtn{background:var(--raised);border:1px solid var(--border-strong);color:var(--text);border-radius:999px;padding:8px 16px;font:600 14px var(--f-body);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span class="mono-l">cinerie · ui design system · v0.1</span>
+  <button class="themebtn" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';paint()">Light / dark</button>
+</div>
+
+<h1 class="h1">Quiet UI. Black, white and one orange.</h1>
+<p class="lead">The app is a tool people use every day, so it stays calm: a plain grayscale, clear type, one orange. The brand's fancier pieces (beam, light pool, spill, image grade, tickets, screen frames) are for the landing page and marketing, and live in a separate, optional layer so they never leak into everyday screens.</p>
+
+<div class="grid">
+  <div class="panel"><div class="h3">Rules for the app UI</div>
+    <ul class="rules">
+      <li><b>Orange means act or lit.</b> The primary button, the selected state, "yours". Never decoration.</li>
+      <li><b>No glow, gradients or pattern</b> inside the app. Borders do the work that shadows usually do.</li>
+      <li><b>Plain black or white backgrounds</b> with a neutral grayscale between. Dark is the default, light is first-class, and dark is the exact inverse of light.</li>
+      <li><b>Mono for numbers</b>: counters, streaks, years, small labels.</li>
+      <li><b>44px</b> minimum touch target.</li>
+    </ul></div>
+  <div class="panel"><div class="h3">Where the fancy stuff goes</div>
+    <ul class="rules">
+      <li><b>Landing page and marketing only:</b> beam, light pool, spill frame, "lights down" image grade, ticket and screen frames, brand wordmark animation.</li>
+      <li><b>Allowed once in the app:</b> the symbol on splash and the empty-state icons. Nothing else.</li>
+      <li>Fancy components are built in <code>landing/</code> and never exist in the app.</li>
+    </ul></div>
+</div>
+
+<h2 class="h2">Foundations</h2>
+<p class="lead">Tokens match <code>tokens.ts</code>. Switch light and dark with the button above.</p>
+<h2 class="h2">Grayscale</h2>
+<p class="lead">The whole product UI is built from one neutral scale: pure black to pure white, no colour cast, 13 steps. Each role is a step, and dark mode is the same role at the mirrored step (12 minus n), so one change to the scale updates both themes. Background is plain white or plain black.</p>
+<div class="panel" style="padding:12px">
+  <div id="scale" style="display:grid;grid-template-columns:repeat(13,1fr);gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--border)"></div>
+  <div class="note" style="margin-top:10px">Light reads left to right, dark reads right to left.</div>
+</div>
+<div class="panel" style="margin-top:12px;overflow-x:auto"><table id="roles" style="width:100%;border-collapse:collapse;font:13px var(--f-mono)"></table></div>
+
+<div class="h3" style="margin-top:22px">All colour tokens (current theme)</div>
+<div class="sw" id="sw"></div>
+
+<div class="grid" style="margin-top:14px">
+  <div class="panel tscale">
+    <div class="h3">Type</div>
+    <div><span class="k mono-l">Display 34</span><span style="font:600 34px/38px var(--f-head);letter-spacing:-.02em">Your cinema</span></div>
+    <div><span class="k mono-l">H1 26</span><span style="font:600 26px/30px var(--f-head);letter-spacing:-.015em">Everything you've watched</span></div>
+    <div><span class="k mono-l">H2 20</span><span style="font:600 20px/26px var(--f-head)">Thriller</span></div>
+    <div><span class="k mono-l">H3 17</span><span style="font:600 17px/22px var(--f-head)">Add to your log</span></div>
+    <div><span class="k mono-l">Body 16</span><span>Say in a sentence what stuck with you.</span></div>
+    <div><span class="k mono-l">Small 14</span><span style="font-size:14px;color:var(--muted)">Watched 14 Oct 2025</span></div>
+    <div><span class="k mono-l">Mono 13</span><span style="font:13px var(--f-mono)">6 / 10 logged · streak 12</span></div>
+    <div><span class="k mono-l">Label 11</span><span class="mono-l">Row F · Seat 12</span></div>
+    <div class="note" style="border:0">Headings: Radio Canada Big 600. Body: Funnel Sans. Numbers and labels: Fragment Mono.</div>
+  </div>
+  <div class="panel">
+    <div class="h3">Spacing, radius, motion</div>
+    <div class="row" style="align-items:flex-end;margin-bottom:14px">
+      <div style="width:4px;height:4px;background:var(--primary)"></div><div style="width:8px;height:8px;background:var(--primary)"></div><div style="width:12px;height:12px;background:var(--primary)"></div><div style="width:16px;height:16px;background:var(--primary)"></div><div style="width:24px;height:24px;background:var(--primary)"></div><div style="width:32px;height:32px;background:var(--primary)"></div><div style="width:48px;height:48px;background:var(--primary)"></div>
+      <span class="mono-l">4 8 12 16 24 32 48</span></div>
+    <div class="row" style="margin-bottom:14px">
+      <div style="width:56px;height:56px;border:1.5px solid var(--border-strong);border-radius:8px;display:grid;place-items:center" class="mono-l">sm 8</div>
+      <div style="width:56px;height:56px;border:1.5px solid var(--border-strong);border-radius:12px;display:grid;place-items:center" class="mono-l">md 12</div>
+      <div style="width:56px;height:56px;border:1.5px solid var(--border-strong);border-radius:16px;display:grid;place-items:center" class="mono-l">lg 16</div>
+      <div style="width:56px;height:56px;border:1.5px solid var(--border-strong);border-radius:24px;display:grid;place-items:center" class="mono-l">xl 24</div></div>
+    <p class="note" style="margin-top:0">Spacing is a 4px scale. Motion: 120 / 180 / 280 ms, ease-out. Press = scale to 0.98. No bouncy springs.</p>
+  </div>
+</div>
+
+<h2 class="h2">Components</h2>
+<p class="lead">Each one is built once in the component library and used everywhere. Variants and states are shown here so the code can match.</p>
+
+<div class="grid">
+  <div class="panel"><div class="h3">Button</div>
+    <div class="col">
+      <div class="row"><span class="btn primary">Add to log</span><span class="btn primary pressed">Pressed</span><span class="btn primary disabled" style="background:var(--raised)">Disabled</span><span class="btn primary loading"><span class="sp"></span>Saving</span></div>
+      <div class="row"><span class="btn secondary">Secondary</span><span class="btn ghost">Ghost</span><span class="btn danger">Delete</span></div>
+      <div class="row"><span class="btn primary sm">Small 36</span><span class="btn primary">Medium 44</span><span class="btn primary lg"><i class="ph ph-plus"></i>Large 52</span></div>
+    </div>
+    <p class="note">One primary button per screen. Sizes sm / md / lg; optional leading icon; loading replaces the label with a spinner and keeps the width.</p></div>
+
+  <div class="panel"><div class="h3">Icon button</div>
+    <div class="row"><span class="ib"><i class="ph ph-plus"></i></span><span class="ib plain"><i class="ph ph-bell"></i></span><span class="ib plain"><i class="ph ph-share-network"></i></span><span class="ib lit"><i class="ph-fill ph-bookmark-simple"></i></span><span class="ib plain"><i class="ph ph-heart"></i></span></div>
+    <p class="note">Phosphor icons only. Regular by default, Fill for lit / active. 44px target, 24 icon. Always needs an accessibility label.</p></div>
+
+  <div class="panel"><div class="h3">Text field</div>
+    <div class="col">
+      <div class="field"><label>Title</label><div class="inp"><span>Search a title…</span></div></div>
+      <div class="field"><label>Search</label><div class="inp focus"><i class="ph ph-magnifying-glass"></i>Prison</div></div>
+      <div class="field"><label>Email</label><div class="inp err">you@email</div><div class="help err">Enter a full email address.</div></div>
+      <div class="field"><label>Disabled</label><div class="inp dis">Read only</div></div>
+    </div>
+    <p class="note">States: default, focus (orange ring), error, disabled. Label above, help or error text below.</p></div>
+
+  <div class="panel"><div class="h3">Reason field (text area)</div>
+    <div class="field"><label>What stuck with you?</label><div class="inp ta focus" style="color:var(--text)">How quiet it stayed, even when it got loud.</div><div class="help"><span>Optional. Dictate with your own tool if you like.</span><span class="mono-l">44 / 280</span></div></div>
+    <p class="note">The prompt is the label. Skippable, never blocks adding a title.</p></div>
+
+  <div class="panel"><div class="h3">Chip, badge, tabs</div>
+    <div class="col">
+      <div class="row"><span class="chip on">Thriller</span><span class="chip">Drama</span><span class="chip">Comedy</span><span class="chip">Series</span></div>
+      <div class="row"><span class="badge">12</span><span class="badge hot">6</span><span class="mono-l">badge · count · new</span></div>
+      <div class="seg"><span class="on">Movies</span><span>Series</span><span>All</span></div>
+      <div class="tabs"><span class="on">Library</span><span>Genres</span><span>Recommended</span></div>
+    </div>
+    <p class="note">Chip = filter, selected is orange-tinted. Segmented control switches a view; tabs switch sections.</p></div>
+
+  <div class="panel"><div class="h3">Switch and checkbox</div>
+    <div class="col">
+      <div class="row" style="justify-content:space-between"><span>Daily reminder</span><span class="sw2 on"></span></div>
+      <div class="row" style="justify-content:space-between"><span>Weekend reminders</span><span class="sw2"></span></div>
+      <div class="row"><span class="cb on"><i class="ph-fill ph-check" style="font-size:16px"></i></span><span>Mark as finished</span></div>
+      <div class="row"><span class="cb"></span><span>Include series</span></div>
+    </div></div>
+
+  <div class="panel"><div class="h3">Poster and poster card</div>
+    <div class="shelf">
+      <div class="pcard"><div class="poster"><div class="pp" style="--t:8"><i class="ph ph-film-slate"></i><span>Charade</span></div></div><div><div class="t">Charade</div><div class="m">1963</div></div></div>
+      <div class="pcard"><div class="poster"><div class="pp" style="--t:12"><i class="ph ph-film-slate"></i><span>The Kid</span></div></div><div><div class="t">The Kid</div><div class="m">1921</div></div></div>
+      <div class="pcard"><div class="poster lit"><span class="tag">Yours</span><div class="pp" style="--t:16"><i class="ph ph-film-slate"></i><span>Sunrise</span></div></div><div><div class="t">Sunrise</div><div class="m">1927</div></div></div>
+      <div class="pcard"><div class="poster"><div class="skel" style="position:absolute;inset:0;border-radius:0"></div></div><div><div class="skel" style="height:14px;width:80%;margin-bottom:6px"></div><div class="skel" style="height:10px;width:40%"></div></div></div>
+    </div>
+    <p class="note">2:3, 12px radius, 1px border. The sheet uses neutral placeholders so the components stand out; in the app real posters fill this frame, shown true to colour (no grade). "Yours" is the one lit state: orange border and a small tag. The last card is the loading skeleton.</p></div>
+
+  <div class="panel"><div class="h3">Title row (quick log)</div>
+    <div class="col" style="gap:4px">
+      <div class="trow"><div class="p"><div class="pp" style="--t:8"><i class="ph ph-film-slate"></i><span>Charade</span></div></div><div class="x"><b>Charade</b><span>1963 · Thriller</span></div><span class="btn secondary sm"><i class="ph ph-plus"></i>Add</span></div>
+      <div class="trow sel"><div class="p"><div class="pp" style="--t:12"><i class="ph ph-film-slate"></i><span>The Kid</span></div></div><div class="x"><b>The Kid</b><span>1921 · Drama</span></div><span class="ib lit" style="width:36px;height:36px"><i class="ph-fill ph-check"></i></span></div>
+      <div class="trow"><div class="p"><div class="pp" style="--t:16"><i class="ph ph-film-slate"></i><span>Sunrise</span></div></div><div class="x"><b>Sunrise: A Song of Two Humans</b><span>1927 · Drama</span></div><span class="btn secondary sm"><i class="ph ph-plus"></i>Add</span></div>
+    </div>
+    <p class="note">The workhorse of the app. Tap anywhere or the button to add; the row flips to the lit "added" state instantly (optimistic) and can be undone.</p></div>
+
+  <div class="panel"><div class="h3">Shelf header</div>
+    <div class="sh"><span class="l">F</span><span class="g">Thriller</span><span class="c">12 logged</span></div>
+    <p class="note">The rows idea in plain form: a letter, a genre, a mono count. Genres are shelves in the library.</p>
+    <div class="h3" style="margin-top:18px">Daily goal</div>
+    <div class="col"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="stat"><b>6 / 10</b><span>Logged today</span></div><div class="stat" style="text-align:right"><b>12</b><span>Day streak</span></div></div><div class="bar"><i style="width:60%"></i></div></div></div>
+
+  <div class="panel"><div class="h3">Card</div>
+    <div class="card"><div class="h3" style="margin:0 0 4px">Your next one</div><div style="color:var(--muted)">Because you wrote "I love when it looks strange".</div></div>
+    <p class="note">Surface + 1px border + 16 radius. No shadow. Used for grouped content; raised (lighter) surface for things that sit on a card.</p>
+    <div class="h3" style="margin-top:16px">Avatar</div><div class="row"><span class="av">FO</span><span class="av sm">AB</span></div></div>
+
+  <div class="panel"><div class="h3">Toast</div>
+    <div class="col"><div class="toast"><i class="ph-fill ph-check-circle"></i>Charade added<span class="a">Undo</span></div><div class="toast err"><i class="ph-fill ph-warning-circle"></i>Couldn't save. Retrying.<span class="a">Dismiss</span></div></div>
+    <p class="note">Bottom of the screen on mobile, bottom-centre on web. 4 seconds, one optional action. The only shadow in the system.</p></div>
+
+  <div class="panel"><div class="h3">Inline reason prompt</div>
+    <div class="inl">
+      <div class="top"><div class="trow" style="padding:0;flex:1"><div class="p" style="width:44px;flex:none;aspect-ratio:2/3;border-radius:6px;overflow:hidden;border:1px solid var(--border)"><div class="pp" style="--t:12"><i class="ph ph-film-slate"></i><span>The Kid</span></div></div><div class="x"><b>The Kid</b><span>1921 · Drama</span></div></div><span class="ib lit" style="width:36px;height:36px"><i class="ph-fill ph-check"></i></span></div>
+      <div class="body"><label>What stuck with you?</label><div class="inp ta focus" style="min-height:72px;color:var(--text)">The way it made me laugh and cry in one scene.</div>
+        <div class="row" style="justify-content:space-between"><span class="mono-l">46 / 280</span><span class="row"><span class="btn ghost sm">Skip</span><span class="btn primary sm">Save</span></span></div></div>
+    </div>
+    <p class="note">Replaces the bottom sheet. The prompt opens right under the title you just added, so logging never leaves the list. Skip collapses it; the next title can be added without answering. There is no modal in the logging flow.</p></div>
+
+  <div class="panel" style="grid-column:1/-1"><div class="h3">Empty states</div>
+    <div class="es3">
+      <div class="es"><div class="ico"><i class="ph ph-film-strip"></i></div><b>Nothing here yet</b><p>What's the last thing you watched?</p><span class="btn primary sm"><i class="ph ph-plus"></i>Log a title</span></div>
+      <div class="es"><div class="ico"><i class="ph ph-magnifying-glass"></i></div><b>No match found</b><p>Check the spelling, or try adding the year.</p><span class="btn secondary sm">Add it manually</span></div>
+      <div class="es"><div class="ico ok"><i class="ph-fill ph-check"></i></div><b>That's today</b><p>10 of 10 logged. See you tomorrow.</p><span class="btn ghost sm">View your log</span></div>
+    </div>
+    <p class="note">A round icon well, a title, one line, one action. Three states: first use, no search results, goal met. No illustration. The landing page can be as fancy as it likes; this cannot.</p></div>
+</div>
+
+<h2 class="h2">Library structure (for the build)</h2>
+<div class="panel"><ul class="rules">
+  <li><b>Folder:</b> <code>app/src/core/design/</code> with <code>components/</code> (one folder per component), <code>colors</code>, <code>typography</code>, <code>spacing</code>, <code>motion</code>, <code>icons</code> and <code>theme</code> (provider and <code>useTheme()</code>).</li>
+  <li><b>Primitives first:</b> Text, Pressable, Icon, Stack. Components are built from these, never from raw colours.</li>
+  <li><b>No hard-coded colours, sizes or fonts</b> outside <code>tokens.ts</code>.</li>
+  <li><b>Every component</b> accepts light/dark automatically, has an accessibility label or role, and a story or sheet entry.</li>
+  <li><b>Marketing components</b> (beam, light pool, spill, ticket, screen frame, grade) are built in <code>landing/</code>, not in the app.</li>
+</ul></div>
+</div>
+
+<script>
+const names=[['bg','Background'],['surface','Surface'],['raised','Raised'],['border','Border'],['border-strong','Border strong'],['outline','Outline (inputs)'],['text','Text'],['muted','Text muted'],['disabled','Disabled'],['primary','Primary'],['on-primary','On primary'],['primary-text','Primary text'],['primary-subtle','Primary subtle'],['success','Success'],['danger','Danger']];
+function hex(c){const m=c.match(/\d+/g);return m?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('').toUpperCase():c}
+function paint(){requestAnimationFrame(()=>{const cs=getComputedStyle(document.documentElement);
+ document.getElementById('sw').innerHTML=names.map(([k,n])=>{const v=cs.getPropertyValue('--'+k).trim();return `<div><i style="background:var(--${k})"></i><span><b>${n}</b>${v.toUpperCase()}</span></div>`}).join('')})}
+
+const N=['#FFFFFF','#F6F6F6','#EBEBEB','#DCDCDC','#C4C4C4','#A0A0A0','#7A7A7A','#5C5C5C','#3F3F3F','#2A2A2A','#1A1A1A','#0D0D0D','#000000'];
+const ROLES=[['bg',0],['surface',1],['raised',2],['border',3],['borderStrong',4],['disabled',5],['outline',6],['textMuted',7],['text',11]];
+function paintScale(){
+ document.getElementById('scale').innerHTML=N.map((c,i)=>`<div style="background:${c};height:78px;color:${i<6?'#0D0D0D':'#F6F6F6'};font:11px var(--f-mono);padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-weight:400">${i}</b><span style="font-size:9.5px">${c.slice(1)}</span></div>`).join('');
+ document.getElementById('roles').innerHTML='<tr style="color:var(--muted);text-align:left"><th style="padding:6px 8px;font-weight:400">ROLE</th><th style="font-weight:400">LIGHT</th><th style="font-weight:400">DARK (12 − n)</th><th style="font-weight:400">USED FOR</th></tr>'+
+ ROLES.map(([r,k])=>{const use={bg:'Screen background',surface:'Cards, sheets, inputs',raised:'Secondary buttons, toasts',border:'Hairlines, dividers',borderStrong:'Decorative strong borders',disabled:'Disabled text and icons',outline:'Form control edges, 3:1 contrast',textMuted:'Secondary text',text:'Primary text'}[r];
+  const sw=c=>`<span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${c};border:1px solid var(--border-strong);vertical-align:-3px;margin-right:8px"></span>`;
+  return `<tr style="border-top:1px solid var(--border)"><td style="padding:8px">${r}</td><td>${sw(N[k])}${k} · ${N[k]}</td><td>${sw(N[12-k])}${12-k} · ${N[12-k]}</td><td style="color:var(--muted);font-family:var(--f-body);font-size:13px">${use}</td></tr>`}).join('');
+}
+paintScale();
+paint();
+</script>
+</body>
+</html>

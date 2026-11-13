@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie logo explorations</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0808;--surf:#170D0D;--line:#2c1a19;--text:#EFE6E0;--mute:#9a8782;--red:#D7352B;--maroon:#4a1513;--paper:#F2EDE6;--ink:#1a0d0c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 16px 80px}
+h1{font-weight:600;font-size:clamp(28px,5vw,40px);margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:620px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage{height:200px;display:grid;place-items:center;color:var(--red)}
+.stage svg{width:112px;height:112px}
+.row{display:flex;gap:10px;align-items:center;padding:0 16px 14px}
+.chip{flex:1;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:14px}
+.chip.l{background:var(--paper);color:var(--ink)}
+.chip.d{background:#000;color:var(--red);border:1px solid var(--line)}
+.chip svg.a{width:40px;height:40px}.chip svg.b{width:24px;height:24px}.chip svg.c{width:16px;height:16px}
+.txt{padding:4px 16px 18px}
+.txt b{display:block;font-size:17px;margin-bottom:2px}
+.txt span{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+h2{font-weight:600;font-size:22px;margin:48px 0 14px}
+.wm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.wmc{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:28px 20px;display:flex;flex-direction:column;gap:14px}
+.wmc.l{background:var(--paper);color:var(--ink)}
+.lock{display:flex;align-items:center;gap:.28em;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.lock svg{height:.82em;width:.82em;color:var(--red)}
+.wmc small{color:var(--mute);font-size:13px;letter-spacing:0}
+.wmc.l small{color:#6b5a55}
+.nseat{display:inline-block;height:.72em;width:.6em;vertical-align:baseline;color:var(--red);margin:0 .02em;position:relative;top:.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The chair</h1>
+  <p class="lead">Six directions for a mark built from the cinema seat: the moment you sit down, ready, longing for the film. Every mark is shown large, on paper, on black, and at 24 and 16px, because an app icon has to survive being tiny.</p>
+  <div class="grid" id="grid"></div>
+
+  <h2>With the name</h2>
+  <p class="lead">Two lockups, plus an idea where the letter itself becomes the seat.</p>
+  <div class="wm" id="wm"></div>
+</div>
+
+<script>
+const arch=(x,y,w,h,r)=>`M${x} ${y+h}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${y+h}Z`;
+
+const marks=[
+{id:'A',name:'The seat',tag:'Solid, direct',
+ note:'A front-on armchair: back, two arms, seat, as separate blocks with thin gaps. Reads as a chair instantly and holds up tiny. The safest, most ownable silhouette.',
+ svg:`<path d="${arch(19,7,26,36,11)}"/><rect x="10" y="32" width="8" height="23" rx="4"/><rect x="46" y="32" width="8" height="23" rx="4"/><rect x="19" y="46" width="26" height="9" rx="3"/>`},
+
+{id:'B',name:'Your chair',tag:'Your third image',
+ note:'A grid of dim seats with one lit. Closest to your reference: the one that\'s yours. Strongest story, weakest at small sizes since the dim seats vanish. Good as a hero illustration and loader even if not the logo.',
+ svg:(()=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const hot=r==1&&c==1;s+=`<path d="${arch(6+c*19,6+r*18,14,15,6)}" ${hot?'':'opacity=".24"'}/>`}return s})()},
+
+{id:'C',name:'The arch',tag:'Minimal line',
+ note:'A seat back and a seat line, nothing else. It is also a lowercase n and a doorway to the screen. The most minimal and the easiest to turn into a wordmark.',
+ svg:`<path d="M19 46V28a13 13 0 0 1 26 0V46" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 56H52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`},
+
+{id:'D',name:'The i',tag:'Spells the name',
+ note:'The chair is the stem of a lowercase i, and the red dot is the projector light. Ties the mark to the name directly. The dot is the only coloured piece, so it needs a second colour to land.',
+ svg:`<circle cx="32" cy="9" r="6" style="fill:var(--red)"/><path d="${arch(16,21,32,28,11)}"/><rect x="16" y="52" width="32" height="8" rx="3"/>`},
+
+{id:'E',name:'Armchair line',tag:'Outlined',
+ note:'The same armchair as one thin outline with a headrest crease. Feels crafted and premium, less bold. Needs a strong stroke to survive small sizes.',
+ svg:`<path d="${arch(18,6,28,36,11)}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M25 19H39" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M11 33V52a3 3 0 0 0 3 3H50a3 3 0 0 0 3-3V33" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`},
+
+{id:'F',name:'The rows',tag:'Your second image',
+ note:'Three seat backs receding into the dark, only the nearest one solid: you, in the front row, the rest of the theatre fading behind. Strong depth and still readable small.',
+ svg:`<path d="${arch(22,5,20,10,5)}" opacity=".22"/><path d="${arch(14,19,36,14,7)}" opacity=".5"/><path d="${arch(5,37,54,23,12)}"/>`}
+];
+
+const mk=(m,cls)=>`<svg class="${cls||''}" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${m.svg}</svg>`;
+document.getElementById('grid').innerHTML=marks.map(m=>`
+<div class="card">
+  <div class="stage">${mk(m)}</div>
+  <div class="row">
+    <div class="chip l">${mk(m,'a')}${mk(m,'b')}${mk(m,'c')}</div>
+    <div class="chip d">${mk(m,'a')}${mk(m,'b')}${mk(m,'c')}</div>
+  </div>
+  <div class="txt"><div class="tag">${m.id} · ${m.tag}</div><b>${m.name}</b><span>${m.note}</span></div>
+</div>`).join('');
+
+const by=Object.fromEntries(marks.map(m=>[m.id,m]));
+const nseat=`<svg class="nseat" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32V20a13 13 0 0 1 26 0V32"/><path d="M3 43H37"/></svg>`;
+document.getElementById('wm').innerHTML=`
+<div class="wmc"><div class="lock">${mk(by.A)}cinerie</div><small>A · seat + name, on black</small></div>
+<div class="wmc l"><div class="lock" style="color:var(--ink)">${mk(by.F)}cinerie</div><small>F · rows + name, on paper</small></div>
+<div class="wmc"><div class="lock" style="gap:0">ci${nseat}erie</div><small>The n becomes the seat (C idea), no separate symbol</small></div>
+<div class="wmc l"><div class="lock" style="color:var(--ink);gap:0">cin<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:.08em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--red)"></span></span>erie</div><small>Plain wordmark with a red dot on the i (fallback)</small></div>`;
+</script>
+</body>
+</html>

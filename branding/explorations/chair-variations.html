@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie chair variations</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#120C0A;--surface:#1A1210;--line:#2F211C;--ink:#ECE4DD;--graphite:#A0948B;--primary:#E2512C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font-weight:600;font-size:clamp(28px,5vw,38px);margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--graphite);max-width:660px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.big{height:190px;display:grid;place-items:center;color:var(--primary)}
+.big svg{height:130px;width:auto;max-width:90%}
+.tests{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.tests .circ{display:flex;gap:10px;align-items:center;color:var(--primary)}
+.tests .circ svg.a{width:64px;height:64px}.tests .circ svg.b{width:28px;height:28px}
+.lock{display:flex;align-items:flex-end;font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.lock svg.i{display:block;margin:0 .02em;color:var(--ink)}
+.txt{padding:12px 16px 16px}
+.txt b{display:block;font-size:17px}
+.txt span{color:var(--graphite);font-size:14px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Make it read as a chair</h1>
+  <p class="lead">The tall arch on a small base reads as a microphone. These widen the seat so it is clearly something you sit on, using a wider cushion, a dash, a trapezoid seen from above, legs, and a side profile. Each one is shown big, cut out of the light circle, tiny, and as the <i>i</i> in the wordmark.</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+/* back piece with a curved headrest crease (two pieces, real gap) */
+function back(x,y,w,h,r,split,o={}){
+  const gap=o.gap??2.4, bow=o.bow??3.2, rb=o.rb??3, mid=x+w/2, sy=y+split;
+  const up=`M${x} ${sy}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${sy}Q${mid} ${sy+bow*2} ${x} ${sy}Z`;
+  const lo=`M${x} ${sy+gap}Q${mid} ${sy+gap+bow*2} ${x+w} ${sy+gap}V${y+h-rb}a${rb} ${rb} 0 0 1 ${-rb} ${rb}H${x+rb}a${rb} ${rb} 0 0 1 ${-rb} ${-rb}Z`;
+  return `<path d="${up}"/><path d="${lo}"/>`;
+}
+const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const poly=(pts,sw=3.6)=>`<polygon points="${pts}" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" fill="currentColor"/>`;
+
+const V=[
+{n:'Wide cushion',tag:'1',w:38,h:42,note:'The back sits on a seat cushion that is clearly wider than it. The simplest fix.',
+ svg:back(7,0,24,28,11,11)+R(0,31,38,11,5.5)},
+{n:'Dash base',tag:'2',w:40,h:38,note:'Your idea: the base becomes a long, slim dash. Minimal, but the thin base can feel like a stand.',
+ svg:back(8,0,24,30,11,12)+R(0,33,40,5,2.5)},
+{n:'Seen from above',tag:'3',w:38,h:43,note:'The cushion is a trapezoid, wider at the front, like you are looking down at it. Adds depth and says "seat" immediately.',
+ svg:back(8,0,22,27,10,11)+poly('9 33,29 33,36 41.5,2 41.5')},
+{n:'Tapered, from above',tag:'4',w:38,h:46,note:'The back narrows towards the top like a real cinema seat and the cushion flares out. The most seat-like of the front views.',
+ svg:poly('11.2 3.2,26.8 3.2,28.6 11.6,9.4 11.6',4)+poly('9 16,29 16,31.5 29.5,6.5 29.5',4)+poly('9 34.5,29 34.5,36 42.5,2 42.5',3.6)},
+{n:'With legs',tag:'5',w:36,h:46,note:'Wider cushion plus two little feet. Legs are the strongest "this is furniture" signal.',
+ svg:back(6,0,24,26,11,10)+R(0,29,36,9,4.5)+R(4,39,5,7,2.5)+R(27,39,5,7,2.5)},
+{n:'Pedestal',tag:'6',w:36,h:48,note:'Cinema seats sit on a pedestal. Back, cushion, stem, foot. Very literal; taller and busier.',
+ svg:back(7,0,22,24,10,9)+R(0,27,36,8,4)+R(15,36,6,6,1.5)+R(7,43,22,4,2)},
+{n:'Side profile',tag:'7',w:44,h:48,note:'A leaning back, a seat, a leg. Nobody mistakes this for anything else. Loses the front-on feeling of your photos.',
+ svg:`<g transform="rotate(-9 10 36)">${R(3,0,12,37,6)}</g>`+R(5,33,36,9,4.5)+R(28,43,5,5,2)},
+{n:'Profile with crease',tag:'8',w:44,h:48,note:'The side profile with the headrest split off by a gap: the cinema detail from your photos, kept.',
+ svg:`<g transform="rotate(-9 10 36)">${R(3,0,12,12,6)}${R(3,14.4,12,22.6,5)}</g>`+R(5,33,36,9,4.5)+R(28,43,5,5,2)}
+];
+
+const big=v=>`<svg viewBox="-6 -6 ${v.w+12} ${v.h+12}" fill="currentColor">${v.svg}</svg>`;
+let id=0;
+const circ=(v,cls)=>{const s=Math.min(34/v.w,38/v.h), tx=32-v.w*s/2, ty=32-v.h*s/2, m='k'+(id++);
+  return `<svg class="${cls}" viewBox="0 0 64 64" fill="currentColor"><defs><mask id="${m}"><rect width="64" height="64" fill="#fff"/><g fill="#000" transform="translate(${tx} ${ty}) scale(${s})">${v.svg}</g></mask></defs><circle cx="32" cy="32" r="30" mask="url(#${m})"/></svg>`};
+const chairI=v=>{const H=v.h+16, em=H/56*.78; // keep seat size consistent with the wordmark
+  return `<svg class="i" viewBox="-1 -15 ${v.w+2} ${H}" style="height:${em}em;width:${em*(v.w+2)/H}em" fill="currentColor"><circle cx="${v.w/2}" cy="-8" r="5.4" style="fill:var(--primary)"/>${v.svg}</svg>`};
+
+document.getElementById('grid').innerHTML=V.map(v=>`
+<div class="card">
+  <div class="big">${big(v)}</div>
+  <div class="tests"><div class="circ">${circ(v,'a')}${circ(v,'b')}</div><div class="lock">c${chairI(v)}nerie</div></div>
+  <div class="txt"><div class="tag">${v.tag}</div><b>${v.n}</b><span>${v.note}</span></div>
+</div>`).join('');
+</script>
+</body>
+</html>

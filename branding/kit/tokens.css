@@ -1,0 +1,54 @@
+/* cinerie brand tokens (Cinerie v1) */
+@import url('https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&family=Funnel+Sans:wght@300..800&family=Fragment+Mono&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
+
+:root {
+  --b-paper: #F2EDE7;
+  --b-surface: #F8F5F1;
+  --b-ink: #1B110E;
+  --b-graphite: #6B5F58;
+  --b-line: #D8CEC4;
+  --b-line2: #C2B6AA;
+  --b-primary: #C2431F;
+  --b-on-primary: #FFF7F2;
+  --b-primary-text: #B03A18;
+  --b-primary-tint: #F7DDD3;
+  --b-accent: #8E2A25;
+  --b-accent-tint: #EFD9D5;
+  --b-font-header: 'Radio Canada Big', 'Helvetica Neue', Arial, sans-serif;
+  --b-font-body: 'Funnel Sans', 'Helvetica Neue', Arial, sans-serif;
+  --b-font-mono: 'Fragment Mono', ui-monospace, Consolas, monospace;
+  --b-font-wordmark: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; /* the name only */
+  --b-radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --b-paper: #120C0A;
+    --b-surface: #1A1210;
+    --b-ink: #ECE4DD;
+    --b-graphite: #A0948B;
+    --b-line: #2F211C;
+    --b-line2: #45332C;
+    --b-primary: #E2512C;
+    --b-on-primary: #140B09;
+    --b-primary-text: #EE6A43;
+    --b-primary-tint: #3A1A12;
+    --b-accent: #B9544B;
+    --b-accent-tint: #2E1512;
+  }
+}
+
+:root[data-theme="dark"] {
+  --b-paper: #120C0A;
+  --b-surface: #1A1210;
+  --b-ink: #ECE4DD;
+  --b-graphite: #A0948B;
+  --b-line: #2F211C;
+  --b-line2: #45332C;
+  --b-primary: #E2512C;
+  --b-on-primary: #140B09;
+  --b-primary-text: #EE6A43;
+  --b-primary-tint: #3A1A12;
+  --b-accent: #B9544B;
+  --b-accent-tint: #2E1512;
+}

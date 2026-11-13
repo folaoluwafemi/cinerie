@@ -1,0 +1,266 @@
+{
+  "name": "cinerie",
+  "title": "Cinerie Brand Board",
+  "company": "A home for your cinema",
+  "boardLabel": "Brand identity · v1.0",
+  "brandLine": "Your cinema, kept.",
+  "summary": [
+    "Mark: a pool of light with your seat cut out of it. The same chair, slimmer, is the i in the name.",
+    "Type: Radio Canada Big headers, Funnel Sans text, Fragment Mono for the system voice. The name alone is set in Bricolage Grotesque.",
+    "Color: warm grey on brown-black, with one orange that leads.",
+    "System: one image grade, four frames (ticket, screen, spill, rows) and the beam, all built from cinema. Nothing copies the logo."
+  ],
+  "story": {
+    "headline": "In a dark theatre full of seats, one is yours.",
+    "body": [
+      "Sitting down, comfortable, ready, longing for a great film. That feeling is what brings people to Cinerie, and Cinerie is where it gets relieved: finding what to watch next, feeling an old favourite again without sitting through all of it, looking back over everything you have seen and why it mattered.",
+      "It holds the cinema part of your life safely. It knows what you have watched and what you want, and when you are ready, it lets you pass the good ones on."
+    ]
+  },
+  "hero": {
+    "eyebrow": "Early access",
+    "title": "Some films you only want to feel again.",
+    "titleSoft": "Cinerie keeps them for you.",
+    "sub": "Everything you have watched, and why it stayed with you, kept safe in one place. Cinerie knows what you have seen and what you will want next.",
+    "cta": "Join the waitlist",
+    "placeholder": "you@email.com",
+    "nav": [
+      "Log",
+      "Library",
+      "Recommend"
+    ],
+    "done": "you're on the list (preview only, nothing was sent)"
+  },
+  "samples": {
+    "body": "Log ten titles today. Say in a sentence what stuck with you, and cinerie starts to learn what you'll want next.",
+    "mono": "6 / 10 logged · streak 12 · thriller 12 · drama 9",
+    "h2": "Everything you've watched"
+  },
+  "voice": {
+    "title": "reason prompt",
+    "rows": [
+      {
+        "tag": "you",
+        "text": "added Prisoners (2013)",
+        "tone": "muted"
+      },
+      {
+        "tag": "log",
+        "text": "thriller · 13 logged · 6 / 10 today",
+        "tone": "accent"
+      },
+      {
+        "tag": "ask",
+        "text": "What stuck with you?",
+        "tone": "primary"
+      },
+      {
+        "tag": "you",
+        "text": "how quiet it stayed, even when it got loud",
+        "tone": "muted"
+      },
+      {
+        "tag": "log",
+        "text": "saved · cinerie will remember that",
+        "tone": "accent"
+      }
+    ]
+  },
+  "chips": [
+    {
+      "label": "your seat",
+      "tone": "primary"
+    },
+    {
+      "label": "logged",
+      "tone": "accent"
+    },
+    {
+      "label": "later",
+      "tone": "muted"
+    }
+  ],
+  "loadingLabel": "Finding",
+  "markTitle": "A pool of light, and your seat in it.",
+  "markNote": "A circle of light with one seat cut out of it: the one that is yours. The chair has a headrest crease, a thin cushion, and is exactly as wide as its back. The same chair, slimmer, is the i in the name, with the circle as its dot. In the intro animation the circle shrinks into that dot and the seat becomes the stem.",
+  "mark": {
+    "viewBox": "0 0 64 64",
+    "center": [
+      32,
+      32
+    ],
+    "symmetry": 1,
+    "svg": "<g style=\"color:var(--primary)\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M2 32A30 30 0 1 0 62 32A30 30 0 1 0 2 32ZM17.62 24.3V21.22A8.22 8.22 0 0 1 25.84 13H38.16A8.22 8.22 0 0 1 46.38 21.22V24.3Q32 30.46 17.62 24.3ZM17.62 26.56Q32 32.72 46.38 26.56V38.68A3.08 3.08 0 0 1 43.3 41.76H20.7A3.08 3.08 0 0 1 17.62 38.68ZM20.7 44.84H43.3A3.08 3.08 0 0 1 46.38 47.92V47.92A3.08 3.08 0 0 1 43.3 51H20.7A3.08 3.08 0 0 1 17.62 47.92V47.92A3.08 3.08 0 0 1 20.7 44.84Z\"/></g>"
+  },
+  "wordmark": {
+    "weight": 600,
+    "tracking": "-0.04em",
+    "transform": "lowercase",
+    "markHeight": "0.9em",
+    "gap": "0.22em",
+    "note": "The name is set in Bricolage Grotesque 600, used only for the name. Mark height is 0.9 × the font size; the gap is 0.22 × the font size."
+  },
+  "logoRules": [
+    "The circle is the primary orange, or ink or paper in one-colour uses. The name is ink or paper.",
+    "Keep clear space of at least half the symbol's width on every side.",
+    "Smallest size: the symbol 16px tall. Below that, use the circle without the chair detail.",
+    "The name is always lowercase, always Bricolage Grotesque, never the interface font.",
+    "In the i-wordmark the first i is dimmed and the last is lit. Never swap them.",
+    "The seat is never wider than its back, and the cushion stays thin. No armchairs, no side views."
+  ],
+  "motifs": {
+    "include": [],
+    "custom": [
+      {
+        "name": "Lights down",
+        "svg": "<style>\n/* ---- Cinerie image + frame system (all motif cards, plus hero/share-card overrides) ---- */\n.cx{width:100%;height:100%;position:relative;display:grid;place-items:center;padding:12px;overflow:hidden;font-family:var(--f-body)}\n.cx *{box-sizing:border-box}\n.cx img{display:block;width:100%;height:100%;object-fit:cover}\n.cx .lb{font:10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}\n.cx-g{position:relative;overflow:hidden;background:#000}\n.cx-g img{filter:saturate(.8) sepia(.28) contrast(1.06) brightness(.9)}\n.cx-g:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(18,12,10,.72) 100%),linear-gradient(to top,rgba(18,12,10,.78),transparent 46%),radial-gradient(circle at 72% 30%,rgba(226,81,44,.2),transparent 45%)}\n.cx-pair{display:flex;gap:12px;height:100%;max-height:212px;align-items:stretch}\n.cx-pair>div{display:flex;flex-direction:column;gap:6px;height:100%}\n.cx-pair .im{flex:1;aspect-ratio:3/4;border-radius:10px;overflow:hidden;min-height:0}\n.cx-ticket{display:grid;grid-template-columns:70px 1fr 66px;width:min(100%,400px);height:116px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}\n.cx-ticket .m{padding:10px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px dashed var(--line2);position:relative;min-width:0}\n.cx-ticket .m:before,.cx-ticket .m:after{content:\"\";position:absolute;right:-8px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:1px solid var(--line)}\n.cx-ticket .m:before{top:-9px}.cx-ticket .m:after{bottom:-9px}\n.cx-ticket h5{font:600 16px/1.1 var(--f-head);margin:0;color:var(--ink)}\n.cx-ticket .why{font-size:11.5px;line-height:1.3;color:var(--graphite);margin-top:auto}\n.cx-ticket .s{display:flex;flex-direction:column;align-items:center;justify-content:center}\n.cx-ticket .s b{font:600 28px/1 var(--f-head);color:var(--primary)}\n.cx-scope{width:min(100%,420px);background:#000;border-radius:10px;overflow:hidden}\n.cx-scope .sc{aspect-ratio:2.39/1;position:relative}\n.cx-scope .pg{height:2px;background:var(--line2);position:relative}.cx-scope .pg i{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--primary)}\n.cx-scope .bar{display:flex;justify-content:space-between;padding:6px 10px;font:10px var(--f-mono);letter-spacing:.08em;color:var(--graphite);background:#0b0706}\n.cx-scope .bar b{color:var(--primary);font-weight:400}\n.cx-arches{display:flex;gap:14px;height:100%;align-items:center;justify-content:center}\n.cx-arch{height:74%;aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;border:1px solid var(--line2)}\n.cx-spill{position:relative;width:min(70%,330px);aspect-ratio:4/3}\n.cx-spill .gl{position:absolute;inset:-12% -8%;background:radial-gradient(ellipse at 50% 55%,rgba(226,81,44,.3),transparent 62%);filter:blur(12px)}\n.cx-spill .im{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 78%)}\n.cx-spill .im img{filter:saturate(.8) sepia(.25) contrast(1.05) brightness(.92)}\n.cx-spill .t{position:absolute;left:0;right:0;bottom:0;text-align:center;font:600 16px var(--f-head);color:var(--ink)}\n.cx-rows{width:100%;max-width:440px}\n.cx-rows .rh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:8px}\n.cx-rows .rh .l{font:600 30px/1 var(--f-head);color:var(--ink)}.cx-rows .rh .g{font:600 14px var(--f-head);color:var(--ink)}.cx-rows .rh .c{margin-left:auto}\n.cx-rows .sh{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}\n.cx-rows .sc{display:flex;flex-direction:column;align-items:center;gap:4px}\n.cx-rows .p{width:100%;aspect-ratio:2/3;border-radius:7px;overflow:hidden;border:1px solid var(--line)}\n.cx-rows .sc.you .p{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 0 16px rgba(226,81,44,.4)}\n.cx-rows .n{font:10px var(--f-mono);color:var(--graphite)}.cx-rows .sc.you .n{color:var(--primary)}\n.cx-beam{position:absolute;inset:0;background:var(--paper)}\n.cx-beam:before{content:\"\";position:absolute;right:-6%;top:-25%;width:80%;height:160%;background:linear-gradient(200deg,rgba(226,81,44,.55),rgba(226,81,44,.14) 45%,transparent 72%);clip-path:polygon(78% 0,100% 0,100% 8%,0 100%,0 62%)}\n.cx-beam:after{content:\"\";position:absolute;right:-6%;top:-25%;width:80%;height:160%;background:linear-gradient(200deg,rgba(236,228,221,.16),transparent 60%);clip-path:polygon(88% 0,100% 0,100% 4%,22% 100%,6% 82%);filter:blur(8px)}\n.cx-beamtxt{position:absolute;left:22px;bottom:20px;max-width:55%}\n.cx-beamtxt h5{font:600 22px/1.1 var(--f-head);margin:0 0 6px;letter-spacing:-.02em;color:var(--ink)}\n.cx-beamtxt span{font-size:12px;color:var(--graphite)}\n.cx-pool{position:relative;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;width:min(100%,400px);padding:16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);overflow:hidden}\n.cx-pool:before{content:\"\";position:absolute;left:-50px;top:50%;width:260px;height:260px;transform:translateY(-50%);background:radial-gradient(circle,rgba(226,81,44,.32),transparent 64%)}\n.cx-pool .im{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;border:1px solid var(--line2)}\n.cx-pool h5{font:600 17px/1.15 var(--f-head);margin:4px 0 4px;color:var(--ink)}.cx-pool p{margin:0;font-size:12px;color:var(--graphite)}\n.cx-curve{width:min(100%,420px)}\n.cx-curve h5{font:600 22px/1.1 var(--f-head);margin:0 0 4px;color:var(--ink);letter-spacing:-.015em}\n.cx-curve p{margin:0;font-size:12.5px;color:var(--graphite)}\n.cx-curve svg{display:block;width:100%;height:26px;color:var(--line2);margin:10px 0}\n.cx-credits{width:min(100%,380px);display:flex;flex-direction:column;gap:7px}\n.cx-credits .r{display:flex;align-items:baseline;gap:10px;font:11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}\n.cx-credits .r:after{content:\"\";order:2;flex:1;border-bottom:1px solid var(--line2);transform:translateY(-3px)}\n.cx-credits .r span:first-child{order:1}.cx-credits .r span:last-child{order:3;color:var(--ink)}\n.cx-credits .why{font:500 15px/1.3 var(--f-head);color:var(--ink);text-transform:none;letter-spacing:0;margin-top:4px}\n/* in-use hero, share card: light replaces the old dot pattern; band removed */\n.hero .bgmark,.og .om,.band{display:none!important}\n.hero:before,.og:before{content:\"\";position:absolute;right:-6%;top:-30%;width:70%;height:170%;background:linear-gradient(200deg,rgba(226,81,44,.5),rgba(226,81,44,.12) 45%,transparent 72%);clip-path:polygon(78% 0,100% 0,100% 8%,0 100%,0 62%);pointer-events:none}\n</style><div class=\"cx\"><div class=\"cx-pair\"><div><div class=\"im\" style=\"border-radius:10px;overflow:hidden\"><img src=\"images/sunrise-1927.jpg\" alt=\"\" ></div><span class=\"lb\">Raw</span></div><div><div class=\"im cx-g\"><img src=\"images/sunrise-1927.jpg\" alt=\"\" ></div><span class=\"lb\">Cinerie</span></div></div></div>",
+        "means": "The image grade. Every image is made a little warmer and quieter, with edges falling into the dark and a faint orange spill, so mismatched posters and stills look like one place.",
+        "where": "Every poster, still, actor photo and clip thumbnail, applied in CSS or at upload."
+      },
+      {
+        "name": "Ticket",
+        "svg": "<div class=\"cx\"><div class=\"cx-ticket\"><div class=\"cx-g\"><img src=\"images/charade-1963.jpg\" alt=\"\" ></div><div class=\"m\"><span class=\"lb\">Admit one · watched 14 Oct</span><h5>Charade</h5><span class=\"why\">\"Never took itself seriously, and that was the charm.\"</span></div><div class=\"s\"><span class=\"lb\">Seat</span><b>12</b><span class=\"lb\">Row F</span></div></div></div>",
+        "means": "A logged title as a ticket stub: when you watched it, your seat, and your one-line reason, with the small print in mono.",
+        "where": "The library, your log, shared recommendations, and social posts about a title."
+      },
+      {
+        "name": "Screen",
+        "svg": "<div class=\"cx\"><div class=\"cx-scope\"><div class=\"sc cx-g\"><img src=\"images/trip-to-the-moon-1902.jpg\" alt=\"\" style=\"object-position:50% 42%\"></div><div class=\"pg\"><i></i></div><div class=\"bar\"><span>REEL 1 · 00:42:17</span><b>FEEL IT AGAIN</b></div></div></div>",
+        "means": "A wide 2.39:1 frame with a thin timecode bar. A moment from a film, the nostalgia without the rewatch.",
+        "where": "Clips, title pages, video posts and stories."
+      },
+      {
+        "name": "Spill",
+        "svg": "<div class=\"cx\"><div class=\"cx-spill\"><div class=\"gl\"></div><div class=\"im\"><img src=\"images/metropolis-1927.jpg\" alt=\"\" ></div><div class=\"t\">Tonight's pick</div></div></div>",
+        "means": "No border. The image dissolves into the page with a warm glow behind it, like light on a dark room.",
+        "where": "Hero moments, the one recommendation of the day, announcement posts."
+      },
+      {
+        "name": "Rows and seat numbers",
+        "svg": "<div class=\"cx\"><div class=\"cx-rows\"><div class=\"rh\"><span class=\"l\">F</span><span class=\"g\">Horror</span><span class=\"lb c\">12 logged</span></div><div class=\"sh\"><div class=\"sc\"><div class=\"p cx-g\"><img src=\"images/caligari-1920.jpg\" alt=\"\" ></div><span class=\"n\">1</span></div><div class=\"sc\"><div class=\"p cx-g\"><img src=\"images/charade-1963.jpg\" alt=\"\" ></div><span class=\"n\">2</span></div><div class=\"sc\"><div class=\"p cx-g\"><img src=\"images/the-kid-1921.jpg\" alt=\"\" ></div><span class=\"n\">3</span></div><div class=\"sc you\"><div class=\"p cx-g\"><img src=\"images/night-of-the-living-dead-1968.jpg\" alt=\"\" ></div><span class=\"n\">4 · yours</span></div><div class=\"sc\"><div class=\"p cx-g\"><img src=\"images/sunrise-1927.jpg\" alt=\"\" ></div><span class=\"n\">5</span></div></div></div></div>",
+        "means": "Genres are rows (A, B, C…) and titles are numbered seats along them. The one you just logged, or are recommended, has a lit border.",
+        "where": "The genre library, lists, onboarding, and \"my row\" social posts."
+      },
+      {
+        "name": "Beam",
+        "svg": "<div class=\"cx\"><div class=\"cx-beam\"></div><div class=\"cx-beamtxt\"><h5>Some films you only want to feel again.</h5><span>Everything you've watched, kept safe.</span></div></div>",
+        "means": "A soft diagonal shaft of orange light from the top corner. No shapes, only light; it replaces any pattern background.",
+        "where": "Hero sections, splash screens, empty states, post and story backgrounds."
+      },
+      {
+        "name": "Light pool",
+        "svg": "<div class=\"cx\"><div class=\"cx-pool\"><div class=\"im cx-g\"><img src=\"images/caligari-1920.jpg\" alt=\"\" ></div><div style=\"position:relative\"><span class=\"lb\">Because you wrote \"I love when it looks strange\"</span><h5>The Cabinet of Dr. Caligari</h5><p>Orange gets large only here, behind the one thing that matters.</p></div></div></div>",
+        "means": "A soft orange glow behind the featured item. The only place orange gets large.",
+        "where": "The daily recommendation, a shared recommendation, milestones."
+      },
+      {
+        "name": "Soft curve",
+        "svg": "<div class=\"cx\"><div class=\"cx-curve\"><h5>Act two</h5><svg viewBox=\"0 0 400 26\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M0 5 Q200 25 400 5\"/></svg><p>A divider that gently sags in the middle, like light falling on a surface.</p></div></div>",
+        "means": "A gentle curved divider. Quietly related to the headrest crease in the logo, without drawing it.",
+        "where": "Between sections, under headings, in post layouts."
+      },
+      {
+        "name": "End credits",
+        "svg": "<div class=\"cx\"><div class=\"cx-credits\"><div class=\"r\"><span>Watched</span><span>14 Oct 2025</span></div><div class=\"r\"><span>Seat</span><span>F · 12</span></div><div class=\"r\"><span>Mood</span><span>Wanted to be surprised</span></div><div class=\"why\">\"Never took itself seriously, and that was the charm.\"</div></div></div>",
+        "means": "Details laid out like end credits: a mono label, a hairline leader, a value. Reasons sit below in the header face.",
+        "where": "Title pages, your reason notes, post captions and text-led posts."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "final",
+      "name": "Cinerie v1",
+      "one": "Warm grey on brown-black, one orange.",
+      "recommended": true,
+      "radius": "14px",
+      "buttonRadius": "12px",
+      "colorTitle": "Warm grey on brown-black. One orange leads.",
+      "typeTitle": "A sturdy header, a friendly text face, a calm mono.",
+      "colorNotes": {
+        "primary": {
+          "name": "Projector orange",
+          "use": "The circle, buttons, and the one thing to do."
+        },
+        "ink": {
+          "use": "Text and the name."
+        },
+        "paper": {
+          "use": "Ground. Dark is the default."
+        },
+        "graphite": {
+          "use": "Secondary text, dimmed seats."
+        },
+        "accent": {
+          "name": "Velvet",
+          "use": "Small accent: logged, streaks, the seats around yours."
+        }
+      },
+      "mix": {
+        "paper": 64,
+        "surface": 12,
+        "ink": 12,
+        "graphite": 6,
+        "primary": 5,
+        "accent": 1
+      },
+      "fonts": {
+        "header": {
+          "family": "Radio Canada Big",
+          "google": "Radio+Canada+Big:wght@400..700",
+          "fallback": "sans",
+          "weight": 600,
+          "tracking": "-0.02em",
+          "note": "Sturdy, warm headers."
+        },
+        "body": {
+          "family": "Funnel Sans",
+          "google": "Funnel+Sans:wght@300..800",
+          "fallback": "sans"
+        },
+        "mono": {
+          "family": "Fragment Mono",
+          "google": "Fragment+Mono",
+          "fallback": "mono",
+          "note": "Counters, streaks and status."
+        },
+        "wordmark": {
+          "family": "Bricolage Grotesque",
+          "google": "Bricolage+Grotesque:opsz,wght@12..96,400..800",
+          "fallback": "sans",
+          "note": "Only for the name."
+        }
+      },
+      "colors": {
+        "light": {
+          "paper": "#F2EDE7",
+          "surface": "#F8F5F1",
+          "ink": "#1B110E",
+          "graphite": "#6B5F58",
+          "line": "#D8CEC4",
+          "line2": "#C2B6AA",
+          "primary": "#C2431F",
+          "onPrimary": "#FFF7F2",
+          "primaryText": "#B03A18",
+          "primaryTint": "#F7DDD3",
+          "accent": "#8E2A25",
+          "accentTint": "#EFD9D5"
+        },
+        "dark": {
+          "paper": "#120C0A",
+          "surface": "#1A1210",
+          "ink": "#ECE4DD",
+          "graphite": "#A0948B",
+          "line": "#2F211C",
+          "line2": "#45332C",
+          "primary": "#E2512C",
+          "onPrimary": "#140B09",
+          "primaryText": "#EE6A43",
+          "primaryTint": "#3A1A12",
+          "accent": "#B9544B",
+          "accentTint": "#2E1512"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie brand board</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F0D0C;--soot:#1A1715;--ash:#8C847B;--bone:#F4ECDF;--ember:#F0993A;--claret:#8A2433}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+section{padding:56px 0;border-bottom:1px solid #2a2623}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:28px;margin:0 0 20px}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin-bottom:12px}
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-60px;width:560px;height:560px;background:radial-gradient(circle,rgba(240,153,58,.28),transparent 65%)}
+.word{font-family:Fraunces,serif;font-weight:400;font-size:clamp(64px,16vw,144px);letter-spacing:-.03em;line-height:1;position:relative}
+.dot{color:var(--ember)}
+.tag{font-family:Fraunces,serif;font-size:clamp(20px,3.4vw,28px);color:var(--bone);opacity:.85;margin-top:18px;position:relative}
+.story{font-family:Fraunces,serif;font-size:22px;max-width:640px;line-height:1.5}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sw{border-radius:14px;padding:70px 14px 14px;font-size:13px;border:1px solid #2a2623}
+.sw b{display:block;font-size:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--soot);border-radius:16px;padding:22px;border:1px solid #2a2623}
+.light{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn{display:inline-block;background:var(--ember);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:12px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid var(--ash)}
+.icon{width:96px;height:96px;border-radius:22px;background:var(--ink);border:1px solid #2a2623;display:grid;place-items:center;position:relative;overflow:hidden}
+.icon:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(240,153,58,.35),transparent 65%)}
+.icon i{width:26px;height:26px;border-radius:50%;background:var(--ember);position:relative}
+.serif{font-family:Fraunces,serif}
+.poster{aspect-ratio:2/3;border-radius:12px;background:linear-gradient(160deg,#2b2420,#14100e);border:1px solid #2a2623;display:flex;align-items:flex-end;padding:10px;font-size:12px;color:var(--ash)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chip{display:inline-block;border:1px solid var(--ash);border-radius:99px;padding:5px 12px;font-size:13px;margin:0 6px 6px 0}
+.chip.on{background:var(--claret);border-color:var(--claret)}
+small{color:var(--ash)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="word">cineri<span style="position:relative">e</span></div>
+  <div class="tag">Your watching, remembered.</div>
+</div>
+
+<section>
+  <div class="label">Story</div>
+  <p class="story">Every film you've loved left something behind. A line, a mood, a feeling you can't quite name. Cinerie is where you keep it.</p>
+</section>
+
+<section>
+  <div class="label">Wordmark and icon</div>
+  <div class="row">
+    <div class="card"><div class="word" style="font-size:72px">cin<span style="position:relative">ı<span style="position:absolute;left:50%;top:.14em;width:.15em;height:.15em;margin-left:-.075em;border-radius:50%;background:var(--ember)"></span></span>erie</div><small>The dot of the i is Ember: the projector's light spot.</small></div>
+    <div class="card light"><div class="word" style="font-size:72px;color:var(--ink)">cinerie</div><small style="color:#6b645c">On Bone.</small></div>
+    <div class="card"><div class="icon"><i></i></div><br><small>App icon direction: one Ember dot and a soft light cone.</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="label">Colour</div>
+  <div class="swatches">
+    <div class="sw" style="background:#0F0D0C">Ink<b>#0F0D0C</b></div>
+    <div class="sw" style="background:#1A1715">Soot<b>#1A1715</b></div>
+    <div class="sw" style="background:#8C847B;color:#0F0D0C">Ash<b>#8C847B</b></div>
+    <div class="sw" style="background:#F4ECDF;color:#0F0D0C">Bone<b>#F4ECDF</b></div>
+    <div class="sw" style="background:#F0993A;color:#0F0D0C">Ember<b>#F0993A</b></div>
+    <div class="sw" style="background:#8A2433">Claret<b>#8A2433</b></div>
+  </div>
+</section>
+
+<section>
+  <div class="label">Type</div>
+  <div class="row">
+    <div class="card"><div class="serif" style="font-size:40px;line-height:1.1">The one thing that stuck with you</div><small>Fraunces, display</small></div>
+    <div class="card"><div style="font-size:16px">Add a title, say why in a sentence, move on. Inter keeps the interface quick and readable at small sizes.</div><br><small>Inter, UI and body</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="label">In use: quick log</div>
+  <div class="row">
+    <div class="card">
+      <div class="serif" style="font-size:22px;margin-bottom:12px">What's the last thing you watched?</div>
+      <div style="background:var(--ink);border:1px solid #2a2623;border-radius:12px;padding:12px 14px;color:var(--ash);margin-bottom:14px">Search a title…</div>
+      <div class="grid" style="margin-bottom:14px">
+        <div class="poster">Film</div><div class="poster">Series</div><div class="poster">Film</div><div class="poster">Series</div>
+      </div>
+      <span class="chip on">Thriller 12</span><span class="chip">Drama 9</span><span class="chip">Comedy 4</span>
+      <div style="margin-top:14px"><span class="btn">Add 6 / 10</span> <span class="btn ghost">Skip</span></div>
+    </div>
+    <div class="card">
+      <div class="label">Reason prompt</div>
+      <div class="serif" style="font-size:24px;margin-bottom:12px">What stuck with you?</div>
+      <div style="background:var(--ink);border:1px solid var(--ember);border-radius:12px;padding:14px;min-height:96px;color:var(--ash)">How quiet it was…</div>
+      <div style="margin-top:14px"><small>Reminder: "Ten titles today? Your list is getting good."</small></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

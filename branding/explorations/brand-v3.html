@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie brand, round 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#120C0A; --surface:#1A1210; --line:#2F211C; --ink:#ECE4DD; --graphite:#A0948B;
+  --primary:#E2512C; --on-primary:#140B09; --velvet:#7A2520;
+}
+:root[data-theme="light"]{
+  --paper:#F2EDE7; --surface:#E9E2DA; --line:#D8CEC4; --ink:#1B110E; --graphite:#6B5F58;
+  --primary:#C2431F; --on-primary:#FFF7F2; --velvet:#B9605A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.55;transition:background .3s,color .3s}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--graphite);font-size:13px;gap:12px;flex-wrap:wrap}
+.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:12px;padding:10px 18px;font:600 14px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+h2{font-weight:600;font-size:22px;margin:56px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--graphite);max-width:640px;margin:0 0 24px}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite);margin-bottom:8px}
+
+/* animation stage */
+.stage{position:relative;height:min(460px,72vw);min-height:340px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.lock{display:flex;align-items:flex-end;font-size:clamp(52px,11vw,104px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.lock .ch{display:inline-block}
+.lock .ii{height:.78em;width:.3em;margin:0 .02em;display:block;color:var(--ink);overflow:visible}
+.tagline{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--graphite);font-size:15px;letter-spacing:.01em}
+.ov{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+#ovCircle{border-radius:50%;background:var(--primary)}
+#ovSeat{color:var(--surface)}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border-radius:14px;padding:54px 12px 12px;border:1px solid var(--line);font-size:12px;line-height:1.4}
+.sw b{display:block;font-size:14px}
+.cr{opacity:.85}
+.mix{display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.pick{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;font:500 13px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.pick i{width:18px;height:18px;border-radius:50%;display:block}
+.pick.on{border-color:var(--primary)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.chip{display:inline-block;border:1px solid var(--line);color:var(--graphite);border-radius:99px;padding:4px 12px;font-size:13px;margin:0 6px 6px 0}
+.chip.on{background:var(--velvet);border-color:var(--velvet);color:#F6EDE6}
+
+/* static lockups */
+.wm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.wmc{border-radius:16px;padding:28px 20px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.wmc.alt{background:var(--paper)}
+.wmc small{color:var(--graphite);font-size:13px}
+.sl{display:flex;align-items:center;gap:.22em;font-size:54px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.sl .sym{width:.95em;height:.95em;flex:none;color:var(--primary)}
+.tiles{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tile{width:96px;height:96px;border-radius:22px;display:grid;place-items:center}
+.tile svg{width:72px;height:72px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>cinerie · brand round 3 · colour refined, logo animated</span>
+  <span style="display:flex;gap:8px"><button class="btn ghost" id="theme">Light / dark</button><button class="btn" id="replay">Replay</button></span>
+</div>
+
+<div class="stage" id="stage">
+  <div class="lock" id="lock"></div>
+  <div class="ov" id="ovCircle"></div>
+  <svg class="ov" id="ovSeat" fill="currentColor" aria-hidden="true"></svg>
+  <div class="tagline" id="tagline" style="opacity:0">Your cinema, kept.</div>
+</div>
+
+<h2>Colour</h2>
+<p class="lead">Kept what you liked: warm grey on a brown-black, one orange accent. Changes: the black has a little more brown, the greys are warmer, the orange moves slightly away from red, and every text pair is checked for contrast (live numbers below). Try the three oranges.</p>
+<div class="picks" id="picks"></div>
+<div class="pal" id="pal"></div>
+<div class="mix" id="mix"></div>
+<div class="label" id="mixlabel"></div>
+
+<h2>In use</h2>
+<div class="row">
+  <div class="card">
+    <div class="label">Library</div>
+    <div style="font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px">What's the last thing you watched?</div>
+    <div style="color:var(--graphite);margin-bottom:14px">Grey carries the interface. Orange is kept for the one thing to do.</div>
+    <span class="chip on">Thriller · 12</span><span class="chip">Drama · 9</span><span class="chip">Comedy · 4</span>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn">Add 6 / 10</button><button class="btn ghost">Skip</button></div>
+  </div>
+  <div class="card">
+    <div class="label">Reason prompt</div>
+    <div style="font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px">What stuck with you?</div>
+    <div style="background:var(--paper);border:1px solid var(--primary);border-radius:12px;padding:14px;min-height:84px;color:var(--graphite)">How quiet it was…</div>
+  </div>
+</div>
+
+<h2>Logo</h2>
+<p class="lead">The pool of light is the symbol. The chair-i is the wordmark. In the animation they are the same two pieces: the circle becomes the dot, the chair becomes the stem.</p>
+<div class="wm" id="wm"></div>
+<div class="label" style="margin-top:24px">App icon</div>
+<div class="tiles" id="tiles"></div>
+
+</div>
+
+<script>
+/* ---------- geometry ---------- */
+function seat(x,y,w,h,r,split,o={}){
+  const gap=o.gap??2.4, bow=o.bow??3.5, rb=o.rb??3, mid=x+w/2, sy=y+split;
+  const up=`M${x} ${sy}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${sy}Q${mid} ${sy+bow*2} ${x} ${sy}Z`;
+  const lo=`M${x} ${sy+gap}Q${mid} ${sy+gap+bow*2} ${x+w} ${sy+gap}V${y+h-rb}a${rb} ${rb} 0 0 1 ${-rb} ${rb}H${x+rb}a${rb} ${rb} 0 0 1 ${-rb} ${-rb}Z`;
+  const base=`<rect x="${x+w*0.14}" y="${y+h+gap}" width="${w*0.72}" height="${o.bh??5}" rx="2.6"/>`;
+  return `<path d="${up}"/><path d="${lo}"/>${base}`;
+}
+const CHAIR=(x,y)=>seat(x,y,24,33,11,13,{gap:2.2,bow:3,bh:5});   // 24 wide, 40.2 tall
+const CH_VB='1 15 24 40.2';
+
+let uid=0;
+const symbol=(cls='sym')=>{const id='m'+(uid++);
+  return `<svg class="${cls}" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><defs><mask id="${id}"><rect width="64" height="64" fill="#fff"/><g fill="#000">${CHAIR(20,11.9)}</g></mask></defs><circle cx="32" cy="32" r="30" mask="url(#${id})"/></svg>`;};
+
+const chairI=(id,dim)=>`<svg class="ii" id="${id}" viewBox="0 0 26 56" fill="currentColor" aria-hidden="true"><circle class="dot" cx="13" cy="6" r="5.2" style="fill:var(--primary)"/><g class="seat" ${dim?'opacity=".32"':''}>${CHAIR(1,15)}</g></svg>`;
+const wordmark=(two=true)=>`<span class="ch">c</span>${chairI('i1',two)}<span class="ch">n</span><span class="ch">e</span><span class="ch">r</span>${two?chairI('i2',false):'<span class="ch">i</span>'}<span class="ch">e</span>`;
+
+/* ---------- stage ---------- */
+const stage=document.getElementById('stage'), lock=document.getElementById('lock');
+const ovC=document.getElementById('ovCircle'), ovS=document.getElementById('ovSeat'), tag=document.getElementById('tagline');
+lock.innerHTML=wordmark(true);
+ovS.setAttribute('viewBox',CH_VB);
+ovS.innerHTML=CHAIR(1,15);
+let anims=[];
+
+function rel(el){const s=stage.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height}}
+let timer=0;
+function reset(){anims.forEach(a=>a.cancel());anims=[];clearTimeout(timer);}
+
+function play(){
+  reset();
+  const i2=document.getElementById('i2'), dot=i2.querySelector('.dot'), st=i2.querySelector('.seat');
+  const letters=[...lock.querySelectorAll('.ch')], i1=document.getElementById('i1');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fin=()=>{dot.style.opacity=st.style.opacity='';ovC.style.display=ovS.style.display='none';tag.style.opacity=1;letters.forEach(l=>l.style.opacity=1);i1.style.opacity=1};
+  if(reduce){fin();return}
+
+  // final rects (measured with real elements visible)
+  const d=rel(dot), s=rel(st), S=stage.getBoundingClientRect();
+  Object.assign(ovC.style,{display:'block',left:d.x+'px',top:d.y+'px',width:d.w+'px',height:d.h+'px'});
+  Object.assign(ovS.style,{display:'block',left:s.x+'px',top:s.y+'px',width:s.w+'px',height:s.h+'px'});
+  dot.style.opacity=0; st.style.opacity=0;
+  letters.forEach(l=>l.style.opacity=0); i1.style.opacity=0; tag.style.opacity=0;
+
+  const D0=Math.min(S.width*0.5,200), cx=S.width/2, cy=S.height/2-8;
+  const cT=`translate(${cx-(d.x+d.w/2)}px,${cy-(d.y+d.h/2)}px) scale(${D0/d.w})`;
+  const k=(D0*(40.2/60))/s.h;
+  const sT=`translate(${cx-(s.x+s.w/2)}px,${cy-(s.y+s.h/2)}px) scale(${k})`;
+  const cs=getComputedStyle(document.documentElement);
+  const bgc=cs.getPropertyValue('--surface').trim(), inkc=cs.getPropertyValue('--ink').trim();
+
+  const T0=900, DUR=1400, ease='cubic-bezier(.7,0,.2,1)';
+  ovC.style.transform=cT; ovS.style.transform=sT; ovS.style.color=bgc;
+  anims.push(ovC.animate([{boxShadow:'0 0 0 0 rgba(0,0,0,0)'},{boxShadow:'0 0 80px 8px color-mix(in srgb, var(--primary) 45%, transparent)'},{boxShadow:'0 0 0 0 rgba(0,0,0,0)'}],{duration:T0+200,easing:'ease-in-out'}));
+  anims.push(ovC.animate([{transform:cT},{transform:'none'}],{duration:DUR,delay:T0,easing:ease,fill:'both'}));
+  anims.push(ovS.animate([{transform:sT,color:bgc},{transform:'none',color:inkc}],{duration:DUR,delay:T0,easing:ease,fill:'both'}));
+  const end=T0+DUR;
+  letters.concat([i1]).forEach((l,i)=>anims.push(l.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,delay:T0+500+i*90,easing:'ease-out',fill:'both'})));
+  const t=tag.animate([{opacity:0},{opacity:1}],{duration:700,delay:end+100,fill:'both'}); anims.push(t);
+  timer=setTimeout(()=>{dot.style.opacity=st.style.opacity='';ovC.style.display=ovS.style.display='none'},end+30);
+}
+
+/* ---------- palette ---------- */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return ((x+.05)/(y+.05))};
+const roles=[['paper','Paper','background'],['surface','Surface','cards'],['line','Line','borders'],['ink','Ink','main text'],['graphite','Graphite','secondary text'],['primary','Primary','the one action'],['velvet','Velvet','dim seat, small states']];
+const pickers=[['#D7352B','Red (original)'],['#E2512C','Refined (default)'],['#EE6A2B','More orange']];
+const darkP={paper:'#120C0A',surface:'#1A1210',line:'#2F211C',ink:'#ECE4DD',graphite:'#A0948B',primary:'#E2512C',onPrimary:'#140B09',velvet:'#7A2520'};
+const lightP={paper:'#F2EDE7',surface:'#E9E2DA',line:'#D8CEC4',ink:'#1B110E',graphite:'#6B5F58',primary:'#C2431F',onPrimary:'#FFF7F2',velvet:'#B9605A'};
+function isLight(){return document.documentElement.dataset.theme==='light'}
+function paintPal(){
+  const P=isLight()?lightP:darkP;
+  document.getElementById('pal').innerHTML=roles.map(([k,n,u])=>{
+    const bg=P[k], fg=lum(bg)>.35?'#1B110E':'#F2EDE7';
+    let c='';
+    if(k==='ink'||k==='graphite'||k==='primary') c=`${cr(P[k],P.paper).toFixed(1)}:1 on paper`;
+    return `<div class="sw" style="background:${bg};color:${fg}"><b>${n}</b>${bg}<br><span class="cr">${u}${c?'<br>'+c:''}</span></div>`}).join('')
+    +`<div class="sw" style="background:${P.primary};color:${P.onPrimary}"><b>On primary</b>${P.onPrimary}<br><span class="cr">${cr(P.onPrimary,P.primary).toFixed(1)}:1 on primary</span></div>`;
+  const mix=[['paper',66],['surface',16],['ink',10],['graphite',5],['primary',2.4],['velvet',.6]];
+  document.getElementById('mix').innerHTML=mix.map(([k,w])=>`<div style="width:${w}%;background:${P[k]}"></div>`).join('');
+  document.getElementById('mixlabel').textContent='Proportion: mostly paper and surface, greys for text, orange at about 2%, velvet barely there.';
+}
+function paintPicks(){
+  document.getElementById('picks').innerHTML=pickers.map(([h,n])=>`<button class="pick ${darkP.primary===h?'on':''}" data-h="${h}"><i style="background:${h}"></i>${n} ${h}</button>`).join('');
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+    const h=b.dataset.h; darkP.primary=h; if(!isLight()) document.documentElement.style.setProperty('--primary',h);
+    paintPicks();paintPal();});
+}
+
+/* ---------- static lockups ---------- */
+const mkLock=(inner,extra='')=>`<div class="lock" style="font-size:54px;${extra}">${inner}</div>`;
+function paintStatic(){
+  document.getElementById('wm').innerHTML=`
+  <div class="wmc">${mkLock(wordmark(true).replace(/id="i[12]"/g,''))}<small>Wordmark: two chair-i's. The first fades back; the last is yours, lit</small></div>
+  <div class="wmc alt">${mkLock(wordmark(false).replace(/id="i1"/g,'').replace('<svg','<svg').replace(/<g class="seat" opacity=".32">/,'<g class="seat">'))}<small>Wordmark: one chair-i (simpler, easier at small sizes)</small></div>
+  <div class="wmc"><div class="sl">${symbol()}<span>cinerie</span></div><small>Symbol + plain wordmark (the colour play you liked)</small></div>
+  <div class="wmc alt"><div class="sl" style="font-size:54px">${symbol()}<span style="color:var(--ink)">cinerie</span></div><small>Same, on paper</small></div>`;
+  document.getElementById('tiles').innerHTML=`
+  <div class="tile" style="background:var(--paper);border:1px solid var(--line);color:var(--primary)">${symbol('')}</div>
+  <div class="tile" style="background:var(--primary);color:var(--on-primary)">${symbol('')}</div>
+  <div class="tile" style="background:var(--surface);border:1px solid var(--line);color:var(--ink)">${symbol('')}</div>
+  <div class="tile" style="width:48px;height:48px;border-radius:11px;background:var(--paper);border:1px solid var(--line);color:var(--primary)"><svg style="width:36px;height:36px" viewBox="0 0 64 64" fill="currentColor">${symbol('').replace(/^<svg[^>]*>/,'').replace('</svg>','')}</svg></div>`;
+}
+
+/* ---------- wiring ---------- */
+document.getElementById('replay').onclick=play;
+document.getElementById('theme').onclick=()=>{
+  const l=!isLight(); document.documentElement.dataset.theme=l?'light':'dark';
+  document.documentElement.style.removeProperty('--primary');
+  if(!l) document.documentElement.style.setProperty('--primary',darkP.primary);
+  paintPal();paintStatic();
+};
+paintPicks();paintPal();paintStatic();
+document.fonts.ready.then(()=>setTimeout(play,250));
+addEventListener('resize',()=>{if(!anims.some(a=>a.playState==='running'))play()});
+</script>
+</body>
+</html>

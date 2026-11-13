@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie font shortlist</title>
+<style>
+:root{--paper:#120C0A;--surface:#1A1210;--line:#2F211C;--ink:#ECE4DD;--graphite:#A0948B;--primary:#E2512C;--body:'Afacad';--mono:'Azeret Mono'}
+:root[data-theme="light"]{--paper:#F2EDE7;--surface:#E9E2DA;--line:#D8CEC4;--ink:#1B110E;--graphite:#6B5F58;--primary:#C2431F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body),system-ui,sans-serif;line-height:1.5;font-size:17px}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 16px 80px}
+h1{font-size:clamp(28px,5vw,36px);margin:0 0 6px;letter-spacing:-.02em;font-weight:600}
+.lead{color:var(--graphite);max-width:680px;margin:0 0 22px}
+.bar{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 22px;font-size:14px;color:var(--graphite)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{border-color:var(--primary);color:var(--primary)}
+.locked{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px}
+.locked svg.sym{width:72px;height:72px;color:var(--primary)}
+.locked small{color:var(--graphite);display:block;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;cursor:pointer}
+.card:hover{border-color:var(--graphite)}
+.role{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-family:var(--mono),monospace}
+.wm{font-size:68px;line-height:1.05;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.wm svg{display:inline-block;vertical-align:baseline;color:var(--ink);margin:0 .015em}
+.head{font-size:30px;line-height:1.15;letter-spacing:-.015em}
+.para{font-family:var(--body);color:var(--graphite);font-size:16.5px;max-width:46ch}
+.mono{font-family:var(--mono),monospace;font-size:13px;color:var(--graphite);border-top:1px solid var(--line);padding-top:10px}
+.name{font-size:15px;color:var(--ink)}
+.name span{color:var(--graphite)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pick the header font</h1>
+  <p class="lead">Seven header candidates, all uncommon and all free on Google Fonts. Each card shows the real wordmark with the slim chair-<i>i</i>, a headline, body text and a mono line. The previous placeholder (Bricolage Grotesque) is on the skill's overused list, so it's out. Switch the body and mono below; click a card to mark your favourite.</p>
+
+  <div class="locked">
+    <svg class="sym" id="sym" viewBox="0 0 64 64" fill="currentColor"></svg>
+    <div><b>Locked</b><small>Symbol: chair 7 (square shoulders) cut from the light circle.<br>Wordmark: slim chair-<i>i</i>, both <i>i</i>s, the first dimmed.</small></div>
+  </div>
+
+  <div class="bar">
+    <span class="seg" id="bodyseg">Body: </span>
+    <span class="seg" id="monoseg">Mono: </span>
+    <span class="seg"><button id="theme">Light / dark</button></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+/* ---------- geometry ---------- */
+function back(x,y,w,h,r,split,o={}){
+  const gap=o.gap??2.2, bow=o.bow??3, rb=o.rb??3, mid=x+w/2, sy=y+split;
+  const up=`M${x} ${sy}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${sy}Q${mid} ${sy+bow*2} ${x} ${sy}Z`;
+  const lo=`M${x} ${sy+gap}Q${mid} ${sy+gap+bow*2} ${x+w} ${sy+gap}V${y+h-rb}a${rb} ${rb} 0 0 1 ${-rb} ${rb}H${x+rb}a${rb} ${rb} 0 0 1 ${-rb} ${-rb}Z`;
+  return `<path d="${up}"/><path d="${lo}"/>`;
+}
+const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const chair7=back(0,0,28,28,8,11)+R(0,31,28,6,3);            // symbol chair: 28 x 37
+const slim=back(0,0,16,28,6.5,11,{bow:2.4,gap:2})+R(0,31,16,5,2.5); // wordmark chair: 16 x 36
+
+document.getElementById('sym').innerHTML=(()=>{const s=Math.min(34/28,38/37),tx=32-28*s/2,ty=32-37*s/2;
+ return `<defs><mask id="ms"><rect width="64" height="64" fill="#fff"/><g fill="#000" transform="translate(${tx} ${ty}) scale(${s})">${chair7}</g></mask></defs><circle cx="32" cy="32" r="30" mask="url(#ms)"/>`})();
+
+/* chair-i sized in em so it can sit in any font: stem ~ ascender height */
+const chairI=(dim)=>{const H=36+15, vh=.74, w=16;           // viewBox height incl. dot
+  return `<svg viewBox="-1 -15 ${w+2} ${H}" style="height:${vh}em;width:${vh*(w+2)/H}em" fill="currentColor"><circle cx="${w/2}" cy="-8" r="5.2" style="fill:var(--primary)"/><g ${dim?'opacity=".32"':''}>${slim}</g></svg>`};
+const wordmark=()=>`c${chairI(true)}ner${chairI(false)}e`;
+
+/* ---------- fonts ---------- */
+const HEAD=[
+ ['Host Grotesk','sans',600,'Friendly, slightly rounded sans. Clean and modern without being generic.'],
+ ['Schibsted Grotesk','sans',700,'Dense, serious, editorial. Feels like a film-magazine headline.'],
+ ['Funnel Display','sans',700,'Distinctive cut-in shapes; has real character at large sizes.'],
+ ['Geologica','sans',600,'Technical, wide and calm. A more "product" feel.'],
+ ['Radio Canada Big','sans',600,'Sturdy and warm, with a slightly humanist build.'],
+ ['Young Serif','serif',400,'Warm, chunky serif (single weight). The most "cinema title card".'],
+ ['Gloock','serif',400,'High-contrast serif (single weight). Glamorous, poster-like, dramatic.']
+];
+const BODY=['Afacad','Funnel Sans','Onest','SUSE'];
+const MONO=['Azeret Mono','Spline Sans Mono','Fragment Mono'];
+const q=n=>n.replace(/ /g,'+');
+const weights={'Host Grotesk':'400;600','Schibsted Grotesk':'400;700','Funnel Display':'400;700','Geologica':'400;600','Radio Canada Big':'400;600','Young Serif':'','Gloock':'','Afacad':'400;600','Funnel Sans':'400;600','Onest':'400;600','SUSE':'400;600','Azeret Mono':'400;600','Spline Sans Mono':'400;600','Fragment Mono':''};
+[...HEAD.map(h=>h[0]),...BODY,...MONO].forEach(n=>{
+  const l=document.createElement('link');l.rel='stylesheet';
+  l.href=`https://fonts.googleapis.com/css2?family=${q(n)}${weights[n]?':wght@'+weights[n]:''}&display=swap`;document.head.appendChild(l);});
+
+/* ---------- ui ---------- */
+const root=document.documentElement;
+function seg(id,list,varName,def){
+  const el=document.getElementById(id);
+  list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{root.style.setProperty(varName,`'${n}'`);[...el.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))};if(n===def)b.classList.add('on');el.appendChild(b)});
+}
+seg('bodyseg',BODY,'--body','Afacad');seg('monoseg',MONO,'--mono','Azeret Mono');
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light'};
+
+document.getElementById('grid').innerHTML=HEAD.map(([n,kind,w,note],i)=>`
+<div class="card" style="--f:'${n}'" onclick="document.querySelectorAll('.card').forEach(c=>c.style.borderColor='');this.style.borderColor='var(--primary)'">
+  <div class="role">Header · ${kind} · ${n}</div>
+  <div class="wm" style="font-family:'${n}';font-weight:${w}">${wordmark()}</div>
+  <div class="head" style="font-family:'${n}';font-weight:${w}">Everything you've watched, and why it stayed with you.</div>
+  <div class="para">Log ten titles today. Say in a sentence what stuck with you, and cinerie starts to learn what you'll want next.</div>
+  <div class="mono">6 / 10 logged · streak 12 days · thriller 12 · drama 9</div>
+  <div class="name">${n} <span>— ${note}</span></div>
+</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinerie logo explorations, round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0808;--surf:#170D0D;--line:#2c1a19;--text:#EFE6E0;--mute:#9a8782;--red:#D7352B;--paper:#F2EDE6;--ink:#1a0d0c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 16px 80px}
+h1{font-weight:600;font-size:clamp(28px,5vw,40px);margin:0 0 8px;letter-spacing:-.02em}
+h2{font-weight:600;font-size:22px;margin:48px 0 6px}
+.lead{color:var(--mute);max-width:640px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage{height:220px;display:grid;place-items:center;color:var(--red)}
+.stage svg{width:128px;height:128px}
+.stage.cream{color:var(--text)}
+.row{display:flex;gap:10px;padding:0 16px 14px}
+.chip{flex:1;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:14px}
+.chip.l{background:var(--paper);color:var(--red)}
+.chip.d{background:#000;color:var(--red);border:1px solid var(--line)}
+.chip.cream.l{color:var(--ink)}
+.chip.cream.d{color:var(--text)}
+.chip svg.a{width:40px;height:40px}.chip svg.b{width:24px;height:24px}.chip svg.c{width:16px;height:16px}
+.txt{padding:4px 16px 18px}
+.txt b{display:block;font-size:17px;margin-bottom:2px}
+.txt span{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.wm{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.wmc{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:28px 20px;display:flex;flex-direction:column;gap:14px}
+.wmc.l{background:var(--paper);color:var(--ink)}
+.lock{display:flex;align-items:flex-end;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.lock .sym{height:.9em;width:.9em;margin-right:.22em;align-self:center}
+.lock .ii{height:.78em;width:.3em;margin:0 .03em;align-self:flex-end;position:relative;top:0}
+.wmc small{color:var(--mute);font-size:13px}
+.wmc.l small{color:#6b5a55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Round 2</h1>
+  <p class="lead">Dropped: A, B, C, E. Kept and rebuilt: F from the front, two seats with the headrest crease, and D, the chair that is also an <i>i</i>. Then some more radical ones. The crease is a real gap in the shape, so it survives at any size and in one colour.</p>
+  <div class="grid" id="grid"></div>
+
+  <h2>With the name</h2>
+  <p class="lead">Cinerie has two <i>i</i>s. D lets both of them be a chair.</p>
+  <div class="wm" id="wm"></div>
+</div>
+
+<script>
+// Front-facing seat back: headrest piece + body piece, separated by a curved crease gap.
+function seat(x,y,w,h,r,split,o={}){
+  const gap=o.gap??2.4, bow=o.bow??3.5, rb=o.rb??3, mid=x+w/2, sy=y+split;
+  const up=`M${x} ${sy}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${sy}Q${mid} ${sy+bow*2} ${x} ${sy}Z`;
+  const lo=`M${x} ${sy+gap}Q${mid} ${sy+gap+bow*2} ${x+w} ${sy+gap}V${y+h-rb}a${rb} ${rb} 0 0 1 ${-rb} ${rb}H${x+rb}a${rb} ${rb} 0 0 1 ${-rb} ${-rb}Z`;
+  const base=o.base===false?'':`<rect x="${x+w*0.14}" y="${y+h+gap}" width="${w*0.72}" height="${o.bh??6}" rx="2.6"/>`;
+  return `<path d="${up}"/><path d="${lo}"/>${base}`;
+}
+const g=(inner,op)=>`<g opacity="${op}">${inner}</g>`;
+
+const marks=[
+{id:'F1',name:'Two seats, one is yours',tag:'F, from the front',
+ note:'Two front-facing seats side by side with the headrest crease. The left one fades into the dark, the right one is lit. Your third image, distilled to two. Also quietly the two i\'s in cinerie.',
+ svg:g(seat(2,14,28,30,13,12),.26)+seat(34,14,28,30,13,12)},
+
+{id:'F2',name:'Stepping forward',tag:'F, staggered',
+ note:'The dim seat sits further back and higher, the lit seat steps forward and larger. Reads as rows with depth, and you in the front. More dynamic, a touch busier.',
+ svg:g(seat(3,6,24,22,11,9,{bow:3,bh:5}),.26)+seat(31,24,30,26,13,10,{bow:4})},
+
+{id:'D1',name:'The chair i',tag:'D, refined',
+ note:'The front seat with its crease is the stem of an i; the red dot is the projector light. Wordmark-ready: it can replace either i in the name.',
+ cream:true,
+ svg:`<circle cx="32" cy="9" r="6" style="fill:var(--red)"/>`+seat(16,20,32,32,14,13)},
+
+{id:'D2',name:'The viewer i',tag:'D, the person',
+ note:'Same i, but the dot is a head peeking over the seat back: you, in your chair. Warmer and more human, and it carries the "your seat" feeling better than a plain light dot.',
+ cream:true,
+ svg:`<circle cx="32" cy="10" r="7" style="fill:var(--red)"/>`+seat(16,21,32,31,14,13)},
+
+{id:'R1',name:'Spotlit',tag:'Radical',
+ note:'A cone of light falling onto a single seat. The seat is you; the beam is the projector over your shoulder. Less chair-like, more cinema. Needs care so the beam doesn\'t read as a lamp.',
+ svg:`<path d="M27 3H37L53 31H11Z" opacity=".3"/>`+seat(14,32,36,21,13,9,{bow:3,gap:2,bh:4})},
+
+{id:'R2',name:'The pool of light',tag:'Radical',
+ note:'A circle of light with the seat cut out as a silhouette. Works as an app icon on its own, looks nothing like other chair logos, and the circle can glow in the app.',
+ svg:`<defs><mask id="m"><rect width="64" height="64" fill="#fff"/><g fill="#000">${seat(16,15,32,28,13,11)}</g></mask></defs><circle cx="32" cy="32" r="30" mask="url(#m)"/>`}
+];
+
+const mk=(m,cls)=>`<svg class="${cls||''}" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${m.svg}</svg>`;
+document.getElementById('grid').innerHTML=marks.map(m=>`
+<div class="card">
+  <div class="stage ${m.cream?'cream':''}">${mk(m)}</div>
+  <div class="row">
+    <div class="chip l ${m.cream?'cream':''}">${mk(m,'a')}${mk(m,'b')}${mk(m,'c')}</div>
+    <div class="chip d ${m.cream?'cream':''}">${mk(m,'a')}${mk(m,'b')}${mk(m,'c')}</div>
+  </div>
+  <div class="txt"><div class="tag">${m.id} · ${m.tag}</div><b>${m.name}</b><span>${m.note}</span></div>
+</div>`).join('');
+
+// Inline "chair i" for wordmarks (narrow viewBox).
+const ci=(headFill,body)=>`<svg class="ii" viewBox="0 0 26 56" fill="currentColor" aria-hidden="true"><circle cx="13" cy="6" r="5.2" style="fill:${headFill}"/>${body}</svg>`;
+const bodyLit=seat(1,15,24,33,11,13,{gap:2.2,bow:3,bh:5});
+const bodyDim=`<g opacity=".35">${bodyLit}</g>`;
+const sym=(m)=>`<svg class="sym" viewBox="0 0 64 64" fill="currentColor">${m.svg}</svg>`;
+const by=Object.fromEntries(marks.map(m=>[m.id,m]));
+document.getElementById('wm').innerHTML=`
+<div class="wmc"><div class="lock">c${ci('var(--red)',bodyLit)}nerie</div><small>D1: the first i is a chair; the rest in cream</small></div>
+<div class="wmc"><div class="lock">c${ci('var(--red)',bodyDim)}ner${''}${ci('var(--red)',bodyLit)}e</div><small>Both i's: the first dim, the last lit. Your chair is the last one</small></div>
+<div class="wmc l"><div class="lock" style="color:var(--ink)">c${ci('var(--red)',bodyLit)}nerie</div><small>D1 on paper</small></div>
+<div class="wmc"><div class="lock">${sym(by.D2)}cinerie</div><small>D2 as a symbol next to a plain wordmark</small></div>
+<div class="wmc"><div class="lock" style="color:var(--red)">${sym(by.R2)}<span style="color:var(--text)">cinerie</span></div><small>R2 symbol + wordmark</small></div>
+<div class="wmc l"><div class="lock" style="color:var(--red)">${sym(by.F1)}<span style="color:var(--ink)">cinerie</span></div><small>F1 symbol + wordmark, on paper</small></div>`;
+</script>
+</body>
+</html>

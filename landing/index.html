@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinerie — Your cinema, kept</title>
+<meta name="description" content="Every film and series you've watched, and why it stayed with you, kept safe in one place.">
+<meta name="theme-color" content="#120C0A">
+<meta property="og:title" content="Cinerie — Your cinema, kept">
+<meta property="og:description" content="Some films you only want to feel again. Cinerie keeps them for you.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path fill="currentColor" fill-rule="evenodd" d="M2 32A30 30 0 1 0 62 32A30 30 0 1 0 2 32ZM17.62 24.3V21.22A8.22 8.22 0 0 1 25.84 13H38.16A8.22 8.22 0 0 1 46.38 21.22V24.3Q32 30.46 17.62 24.3ZM17.62 26.56Q32 32.72 46.38 26.56V38.68A3.08 3.08 0 0 1 43.3 41.76H20.7A3.08 3.08 0 0 1 17.62 38.68ZM20.7 44.84H43.3A3.08 3.08 0 0 1 46.38 47.92V47.92A3.08 3.08 0 0 1 43.3 51H20.7A3.08 3.08 0 0 1 17.62 47.92V47.92A3.08 3.08 0 0 1 20.7 44.84Z"/>
+  </symbol>
+  <symbol id="curve" viewBox="0 0 400 26" preserveAspectRatio="none">
+    <path d="M0 5 Q200 25 400 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Cinerie, home">
+    <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">cinerie</span>
+  </a>
+  <a class="btn btn-sm" data-app-link href="/app">Go to the app</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO: hover a poster and the projector finds it -->
+  <section class="hero" id="hero">
+    <div class="wall" data-wall="hero"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <svg class="ray" aria-hidden="true">
+      <defs>
+        <linearGradient id="rayg" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#E2512C" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#F0703F" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#FFC094" stop-opacity=".78"/>
+        </linearGradient>
+        <filter id="rayblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <path class="beam-fill" fill="url(#rayg)" filter="url(#rayblur)"/>
+    </svg>
+    <div class="bounce" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"><div class="frame"><img alt=""></div><b class="title"></b></div>
+    <div class="wrap hero-inner">
+      <h1 class="reveal">Some films you only want to feel again.<br><span class="soft">Cinerie keeps them for you.</span></h1>
+      <p class="lede reveal d1">Every film and series you've watched, and why it stayed with you.</p>
+      <div class="cta-row reveal d2">
+        <a class="btn btn-lg" data-app-link href="/app">Go to the app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · THE PROBLEM -->
+  <section class="problem">
+    <div class="wrap center">
+      <h2 class="reveal">You've watched hundreds.<br><span class="soft">You remember a few.</span></h2>
+      <div class="forgot reveal d1" data-forgot></div>
+      <p class="counter mono" id="counter" aria-live="polite">Tap the ones you remember · <b id="count">4</b> / 24</p>
+    </div>
+  </section>
+
+  <svg class="curve" aria-hidden="true"><use href="#curve"/></svg>
+
+  <!-- 3 · LOG: swipe -->
+  <section class="log">
+    <div class="wrap split rev">
+      <div class="swipe" id="swipe">
+        <div class="deck" id="deck" tabindex="0" aria-label="Swipe right if you've watched it, left if not. Arrow keys work too."></div>
+        <div class="swipe-actions" id="actions">
+          <button class="act no" type="button" id="btn-no" aria-label="Not interested">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span class="keys mono muted"><kbd>←</kbd><span>swipe or press</span><kbd>→</kbd></span>
+          <button class="act yes" type="button" id="btn-yes" aria-label="I've watched it">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="note-wrap" id="note-wrap">
+          <form class="note" id="note" autocomplete="off">
+            <div class="mini grade"><img id="note-img" alt=""></div>
+            <div class="note-body">
+              <label for="note-input" class="lb" id="note-title">What stuck with you?</label>
+              <input id="note-input" type="text" maxlength="140" placeholder="A sentence is plenty. Or skip it.">
+              <div class="note-btns"><button class="link" type="button" id="note-skip">Skip</button><button class="btn btn-sm" type="submit">Save</button></div>
+            </div>
+          </form>
+        </div>
+        <div class="done" id="done" hidden>
+          <p>That's today. See you tomorrow.</p>
+          <button class="link" type="button" id="again">Swipe again</button>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">1 · Log</p>
+        <h2 class="reveal">Add a title in seconds.</h2>
+        <p class="lede reveal d1">Swipe right if you've watched it. Left if not.</p>
+        <p class="today mono reveal d1"><b id="today">0</b> / 10 today</p>
+        <div class="slots reveal d2" id="slots" aria-label="Titles you've logged"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · WHY -->
+  <section class="why-sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">2 · Say why</p>
+        <h2 class="reveal">A rating says you liked it.<br><span class="soft">A sentence says why.</span></h2>
+        <div class="seg reveal d1" role="group" aria-label="Compare">
+          <button type="button" class="on" data-mode="rating">Just a rating</button>
+          <button type="button" data-mode="reason">With a reason</button>
+        </div>
+      </div>
+      <div class="ticket-wrap reveal d1">
+        <article class="why-card" id="ticket" data-mode="rating">
+          <img data-backdrop="inception" alt="Inception">
+          <b class="wc-title">Inception</b>
+          <div class="wc-body">
+            <div class="wc-rating"><span class="stars" aria-label="4 out of 5">★★★★☆</span></div>
+            <div class="wc-reason">
+              <p>“I kept thinking about the spinning top for days.”</p>
+              <span class="tags mono"><i>dreamlike</i><i>open endings</i></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <svg class="curve" aria-hidden="true"><use href="#curve"/></svg>
+
+  <!-- 5 · LIBRARY -->
+  <section class="library">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow reveal">3 · Keep</p>
+        <h2 class="reveal">Everything you've watched, in rows.</h2>
+      </div>
+      <div class="rows reveal d1">
+        <div class="row-head"><span class="letter">A</span><span class="genre">Crime</span><span class="lb">6 logged</span></div>
+        <div class="seats" data-seats="godfather,goodfellas,pulp,shawshank,se7en,cityofgod" data-you="3"></div>
+        <div class="row-head"><span class="letter">B</span><span class="genre">Anime</span><span class="lb">6 logged</span></div>
+        <div class="seats" data-seats="spirited,aot,deathnote,hxh,demonslayer,howl" data-you="0"></div>
+        <div class="row-head"><span class="letter">C</span><span class="genre">Comedy</span><span class="lb">6 logged</span></div>
+        <div class="seats" data-seats="office,friends,seinfeld,rickmorty,oitnb,house" data-you="1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · RECOMMEND -->
+  <section class="knows">
+    <div class="wrap split rev">
+      <div class="pool-wrap reveal">
+        <article class="pool" id="pool">
+          <div class="poster grade"><img id="pool-img" data-p="parasite" data-size="w500" alt=""></div>
+          <div class="pool-text">
+            <span class="lb" id="pool-because">Because you wrote “I love a twist”</span>
+            <h3 id="pool-title">Parasite</h3>
+          </div>
+        </article>
+        <div class="moods" role="group" aria-label="Try a mood">
+          <button class="chip on" type="button" data-mood="0">surprised</button>
+          <button class="chip" type="button" data-mood="1">swept away</button>
+          <button class="chip" type="button" data-mood="2">lighter</button>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">4 · Recommend</p>
+        <h2 class="reveal">Tonight, I want to feel…</h2>
+        <p class="lede reveal d1">It learns what you like, and why.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · FEEL IT AGAIN -->
+  <section class="again">
+    <div class="wrap center">
+      <p class="eyebrow reveal">Coming soon</p>
+      <h2 class="reveal">Feel it again, without the rewatch.</h2>
+      <div class="scope reveal d1" id="scope" role="button" tabindex="0" aria-label="Play or pause the clip">
+        <div class="sc grade"><img data-backdrop="interstellar" alt="Interstellar"></div>
+        <div class="pg"><i></i></div>
+        <div class="bar mono"><span id="tc">REEL 1 · 01:42:17</span><b>FEEL IT AGAIN</b></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="curve" aria-hidden="true"><use href="#curve"/></svg>
+
+  <!-- 8 · SAFE -->
+  <section class="safe">
+    <div class="wrap">
+      <h2 class="center reveal">Yours. Kept safe.</h2>
+      <div class="pillars">
+        <div class="pillar reveal"><span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <h3>Private</h3><p>Not a feed. Not a ranking.</p></div>
+        <div class="pillar reveal d1"><span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <h3>Never lost</h3><p>Every title, kept.</p></div>
+        <div class="pillar reveal d2"><span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg></span>
+          <h3>Shared, later</h3><p>Only with people you choose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · FINAL -->
+  <section class="final">
+    <div class="glowbg" aria-hidden="true"></div>
+    <div class="wrap center">
+      <div class="fan reveal" data-fan="godfather,interstellar,spirited,breakingbad,pulp,coco,arcane"></div>
+      <h2 class="reveal">Your seat is waiting.</h2>
+      <div class="cta-row reveal d1">
+        <a class="btn btn-lg" data-app-link href="/app">Go to the app</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="#top" aria-label="Cinerie, back to top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark">cinerie</span>
+    </a>
+    <p class="muted">Your cinema, kept.</p>
+    <p class="mono muted small">This product uses the TMDB API but is not endorsed or certified by TMDB. Posters © their owners.</p>
+  </div>
+</footer>
+
+<script src="posters.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
