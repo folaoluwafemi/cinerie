@@ -2,6 +2,18 @@
 
 Newest first. One entry per decision: what, why.
 
+## Rank by head-to-head duels, not star ratings; one global ranking with filtered views
+Users pick which of two logged titles they like more. This replaces star ratings: stars are abstract and flatten to 4s, while a duel forces the user to recall both titles, which is the emotional pull. Reference: the duel modal in PhonoFilm. Details: new titles are placed by binary insertion (about log2(n) picks); endless duels are an optional game; pairs come from titles with close overall ranks; duels only use already-logged titles. There is one ranking across movies and series (it is the user's own taste, not per genre); "Movies" and "Series" are filtered views of it, never separate rankings. Movie vs series comparisons are not corrected for length. See [features/ranking-duels.md](features/ranking-duels.md).
+
+## Watches are many, with optional fuzzy dates stored as ranges
+People rewatch, and nobody remembers exact dates, so a title has many `watch` rows, each with an optional date range (exact day = start equals end; "September" = the month; "sometime in 2019" = the year; "about 3 years ago" = that calendar year). A precision label keeps the display honest, sorting uses the midpoint and stats weight by range width. A month with no year means the most recent past one. Bulk adds stay undated so a bulk import does not stamp everything with one day (PhonoFilm's stats show that failure: all 45 watches on one Friday). Life-stage phrases like "as a kid" wait until people ask. See [features/watches-and-fuzzy-dates.md](features/watches-and-fuzzy-dates.md).
+
+## Pause reasons and guided prompts; taste comes from ranking, genres, cast/directors and time
+Asking why on every title is too much effort for users and we had not decided what the answers would be used for. The prompt feature is marked deferred and kept for reference; if it returns it is a light optional note, not part of logging. Voice notes are deferred with it. The taste algorithm now uses rank, genres, cast/directors and watch history. This supersedes "Text only for reasons" and the inline reason prompt below (the component sheet still shows that prompt; see todos).
+
+## Personal first, social later; public comments per title come with the social phase
+The product must be good for one person before it is social. Sending recommendations and title comments are social-phase features. The comment section is assumed to be a public thread on each title page, not tied to a user's own log entry; confirm before building. Importing history from other platforms is deprioritised until the core is done. Dropped series (abandoned part way) are kept in the library but not offered in duels by default; this default was set while writing the specs and is easy to change.
+
 ## Monorepo: app, landing, api, branding, context as sibling folders
 The repo root is not the React Native project. Root folders: `context/` (knowledge base), `branding/`, `app/` (Expo app, includes `app/design-system/`), `landing/` and `api/`, with pnpm workspaces. Brand-only components (beam, light pool, spill, tickets, wordmark animation) are built in `landing/`, so the app contains none of them (this replaces the earlier idea of `core/design/brand`). Folder renames: `brand/` → `branding/`, `design-system/` → `app/design-system/`. `api/` was added to the founder's list because the backend is in the plan.
 

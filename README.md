@@ -2,37 +2,43 @@
 
 A recommendation platform built on top of the easiest possible way to log everything you've watched.
 
-Most people have watched hundreds of movies and series and remember a fraction of them. Cinerie makes logging so low-friction that you actually keep doing it, and then uses that log (plus *why* you liked things) to learn your taste and recommend to you and your friends.
+Most people have watched hundreds of movies and series and remember a fraction of them. Cinerie makes logging so low-friction that you actually keep doing it, and then uses that log (plus how you rank it and when you watched it) to learn your taste and recommend to you and your friends.
 
 ## Core idea
 
-1. **Log fast.** Add dozens of titles in a sitting, organised by genre.
-2. **Say why.** A short, guided prompt per title captures the reason behind a rating, which is the signal that makes recommendations good.
-3. **Learn taste.** An algorithm builds a profile of what you like and why.
-4. **Recommend.** Send lists to people, and get suggestions based on your taste or your current mood.
+1. **Log fast.** Add dozens of titles in a sitting, organised by genre. A title can be watched many times, and each watch can carry a fuzzy date ("September", "sometime in 2019").
+2. **Rank by duels.** The app shows two titles you've logged and you tap the one you like more. Each comparison makes you remember both, which is what makes it compelling. The result is one personal ranking across movies and series, which you can filter to just movies or just series.
+3. **Look back.** Your history becomes a timeline of your years, a reward in itself before any recommendation exists.
+4. **Learn taste, then recommend.** An algorithm builds a profile from your ranking, genres, cast and directors and watch history. Send lists to people, and get suggestions based on your taste or your current mood.
+
+Personal first, social later.
 
 ## Features
 
 ### Logging
 - **Very easy logging** of every movie and series you've watched. Speed is the main product requirement.
 - **Genre-structured library**: your watched list is organised by genre, with one master list of everything.
+- **Rewatches and fuzzy dates**: a title has many watches, each with an optional date stored as a range. See [watches-and-fuzzy-dates](context/features/watches-and-fuzzy-dates.md).
 - **Daily logging goal**: set how many titles you want to add per day (e.g. 10 or 20) and the timer/frequency for it.
 - **Reminders** to keep the habit going.
 - Simple, web-first UI.
 
-### Reasons and taste
-- **Guided prompts instead of free-form notes.** Rather than "write a note", each title asks a targeted question (e.g. what hooked you, what stuck with you) so the context is useful to the algorithm.
-- **Text only for now.** No in-app audio or transcription (avoids AI spend). Users can dictate into the text box with tools like Wispr Flow or Granola. Voice notes are a later feature.
-- **Taste algorithm** that learns from your whole log and the reasons attached to it, producing an identity of what you watch and why.
+### Ranking, history and taste
+- **Ranking duels** instead of star ratings: pick the one you like more, and the ranking builds itself. One global ranking, filterable by movies or series. See [ranking-duels](context/features/ranking-duels.md).
+- **History timeline**: your watches shown as a timeline of your years. See [history-timeline](context/features/history-timeline.md).
+- **Taste algorithm** that learns from your ranking, genres, cast and directors and watch history, producing an identity of what you watch.
+- **Paused:** guided reason prompts and per-title reasons. See [guided-reason-prompts](context/features/guided-reason-prompts.md).
 
 ### Recommendations
 - **Send recommendations** to other people from your lists.
 - **Personalised suggestions** from your taste profile.
 - **Mood/interest-based generation**: ask for something based on how you feel right now.
+- **Title comments**: a public thread on each title (social phase). See [title-comments](context/features/title-comments.md).
 
 ### Later
 - **Clip discovery**: short clips pulled from public video platforms (YouTube, TikTok, Instagram) to show what a title feels like and to attract users.
-- **Voice notes** for reasons, once AI spend is acceptable.
+- **Importing history** from other services (deprioritised).
+- **Reasons and voice notes**, if reasons return (paused).
 
 Each feature has its own spec in [`context/features/`](context/features/).
 

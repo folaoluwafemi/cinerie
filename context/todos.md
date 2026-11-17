@@ -15,7 +15,13 @@
 - [ ] Build quick-logging MVP ([spec](features/quick-logging.md)).
 - [ ] Build genre library view ([spec](features/genre-library.md)).
 - [ ] Daily goal + reminders ([spec](features/daily-goals-and-reminders.md)).
-- [ ] Draft the bank of guided reason prompts ([spec](features/guided-reason-prompts.md)).
+- [ ] Build watches and fuzzy dates: the `watch` table, range parsing, display ([spec](features/watches-and-fuzzy-dates.md)).
+- [ ] Build ranking duels: duel screen, binary-insertion placing, endless mode, Movies/Series filter ([spec](features/ranking-duels.md)).
+- [ ] Design the ranking scoring method (Elo-style vs repeated insertion) and the minimum logged titles before duels appear.
+- [ ] Design the history timeline and pick the first stats ([spec](features/history-timeline.md)).
+- [ ] Confirm the comment-section shape (public thread per title) before building ([spec](features/title-comments.md)).
+- [ ] Update the UI component library: the logging sheet still shows an inline reason prompt (paused), and a duel screen component is needed ([spec](features/ui-component-library.md)).
+- [~] Paused: draft the bank of guided reason prompts ([spec](features/guided-reason-prompts.md)).
 
 ## Done
 

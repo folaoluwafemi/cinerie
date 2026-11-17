@@ -1,7 +1,9 @@
 # Voice notes
 
 **Status:** deferred
-**Depends on:** [guided-reason-prompts](guided-reason-prompts.md)
+**Depends on:** [guided-reason-prompts](guided-reason-prompts.md) (itself paused)
+
+> Doubly deferred: the reason prompts this builds on are paused. See [decisions.md](../decisions.md).
 
 ## Summary
 Let users answer a reason prompt by recording audio, so giving context is even faster.

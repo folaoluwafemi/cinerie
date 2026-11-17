@@ -25,11 +25,15 @@ Knowledge base for Cinerie. Drop anything relevant here so an agent or collabora
 |---|---|
 | [ui-component-library](features/ui-component-library.md) | ready |
 | [quick-logging](features/quick-logging.md) | ready |
+| [watches-and-fuzzy-dates](features/watches-and-fuzzy-dates.md) | ready |
+| [ranking-duels](features/ranking-duels.md) | ready |
 | [genre-library](features/genre-library.md) | ready |
 | [daily-goals-and-reminders](features/daily-goals-and-reminders.md) | ready |
-| [guided-reason-prompts](features/guided-reason-prompts.md) | ready |
+| [history-timeline](features/history-timeline.md) | idea |
 | [taste-algorithm](features/taste-algorithm.md) | idea |
 | [send-recommendations](features/send-recommendations.md) | idea |
+| [title-comments](features/title-comments.md) | idea |
 | [mood-based-suggestions](features/mood-based-suggestions.md) | idea |
+| [guided-reason-prompts](features/guided-reason-prompts.md) | deferred (paused) |
 | [clip-discovery](features/clip-discovery.md) | deferred |
 | [voice-notes](features/voice-notes.md) | deferred |

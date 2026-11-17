@@ -12,7 +12,7 @@ As a viewer, I want to say how I'm feeling or what I'm into right now and get pi
 ## Requirements
 - Choose a mood/interest from a set of options (and optionally free text).
 - Return a short ranked list personalised by the taste profile, excluding watched titles.
-- Reuse the user's past reasons: titles that worked for them in a similar mood rank higher.
+- Lean on the user's ranking: titles near the top of their ranking that fit the mood rank higher. (Written reasons are paused, see [guided-reason-prompts](guided-reason-prompts.md).)
 
 ## Technical notes
 - No LLM at first: map moods to genre/tag weights and combine with the taste profile.

@@ -13,7 +13,8 @@ As a viewer, I want to browse what I've watched by genre and also see the whole 
 - Master list of all logged titles, sortable and filterable.
 - Genre view: titles grouped by genre. A title with several genres appears under each.
 - Counts per genre.
-- Filter by movie / series, rating, and date logged.
+- Filter by movie / series, rank, and when watched (fuzzy dates, see [watches-and-fuzzy-dates](watches-and-fuzzy-dates.md)).
+- Rank is shown as a position from [ranking-duels](ranking-duels.md); there are no star ratings.
 
 ## Technical notes
 - Genres come from the metadata source; store as a many-to-many relation.

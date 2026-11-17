@@ -1,7 +1,9 @@
 # Guided reason prompts
 
-**Status:** ready
+**Status:** deferred
 **Depends on:** [quick-logging](quick-logging.md)
+
+> **Paused (2026-11).** Asking why on every title is too much effort for users, and we have not decided what the answers would be used for. The taste signal now comes from [ranking duels](ranking-duels.md), genres, cast/directors and watch history. If this returns it should be a light, optional "add a note" on a title, not a prompt in the logging flow. Public comments on a title are a separate idea: [title-comments](title-comments.md). The spec below is kept for reference.
 
 ## Summary
 When a user logs a title they can say why they liked it. Instead of an open note, we ask a specific question. A single title is liked for many reasons, and a targeted prompt extracts the reason that is most useful to the taste algorithm and to the user's own index.
