@@ -1,0 +1,20 @@
+[Unit]
+Description=Cinerie accounts (GoTrue)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=cinerie
+WorkingDirectory=/opt/cinerie/auth
+EnvironmentFile=/etc/cinerie/auth.env
+ExecStartPre=/opt/cinerie/auth/auth migrate
+ExecStart=/opt/cinerie/auth/auth serve
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

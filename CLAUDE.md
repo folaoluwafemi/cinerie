@@ -11,7 +11,7 @@ The repo root is **not** the React Native project. Each part has its own folder:
 | `branding/` | Brand story, identity, board, kit, motifs and sample images. No product code. |
 | `app/` | The React Native (Expo) app, web first. Contains the UI design system spec in `app/design-system/`. |
 | `landing/` | The landing page. Where the brand's fancy pieces (beam, light pool, spill, tickets, wordmark animation) are used. |
-| `api/` | The backend API (Railway). |
+| `api/` | The backend API (Oracle VM). |
 
 Package manager: **pnpm** (workspaces across `app`, `landing`, `api`). Stack and hosting: `context/architecture.md`.
 

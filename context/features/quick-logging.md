@@ -24,7 +24,7 @@ As a viewer, I want to add a title in a couple of keystrokes, so that I can log 
 - Importing from other services (possible later: Letterboxd, Netflix history).
 
 ## Technical notes
-- Title metadata from an external source (TMDB likely); cache titles locally in Postgres.
+- Title metadata from several sources behind our own interface (see [data-sources.md](../data-sources.md)); keep title basics in Postgres.
 - Each viewing is a `watch` row (user, title, optional date range); a title can have many. See [watches-and-fuzzy-dates](watches-and-fuzzy-dates.md).
 - De-duplicate titles: adding an already-logged title should surface it and offer "watched again", not create a copy.
 

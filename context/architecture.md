@@ -2,20 +2,31 @@
 
 ## Decisions so far
 
-- **API server**: Railway.
-- **Web app**: Railway. Static assets may later move to Cloudflare Pages.
-- **Database**: Postgres on Railway. For local dev, Postgres runs on the laptop.
+- **Web app**: Cloudflare Pages project `cinerie-app`, live at https://cinerie-app.pages.dev (direct upload, static Expo web export). The separate `cinerie` project is Git-connected and serves the landing page on `cinerie.cc`: never upload the app to it.
+- **API and database**: an Oracle Cloud VM (SSH alias `folabuilds`, Ubuntu, arm64). Postgres runs on the same VM.
+- **Public address**: a Cloudflare Tunnel on the VM routes `https://api-server.folabuilds.com` to `localhost:3000`, so the API needs no open port.
 - **Object storage**: Cloudflare R2 (assumed to be what "Cloudflare Art" meant; confirm). Used for any stored files (images, later audio/clips).
-- **Later**: migrate to an Oracle VM when the product is stable.
+- **Accounts**: GoTrue (Supabase Auth, v2.199.0) on the VM, listening only on localhost with its own database `cinerie_auth`. The API passes through `/auth/signup`, `/auth/token`, `/auth/logout` and `/auth/user`, verifies the JWTs, and scopes every watch to the user. Email and password, open sign-up, no email verification or password reset until a mail service is added.
 
-## Why Railway
+## Environments
 
-Fast to set up, free tier for the first month, and easy to leave. To keep the move to Oracle painless:
+| | Local | Production |
+|---|---|---|
+| API variables | `api/.env.development` (gitignored) | `/etc/cinerie/api.env` on the VM; `api/.env.production` only to run prod settings from a laptop |
+| App variables (public, shipped to the browser) | `app/.env.development` | `app/.env.production` or Cloudflare Pages variables |
 
-- Containerise services (Dockerfile per service).
-- All config via environment variables, no Railway-specific code.
-- Use plain Postgres, no vendor extensions.
-- Access R2 through its S3-compatible API.
+Each `api/.env.*.example` lists what is needed.
+
+## Deploying
+
+```bash
+bash deploy/setup-server.sh   # once: Node, Postgres, service user, API env file
+bash deploy/setup-auth.sh     # GoTrue, its database, secrets, nightly backup
+bash deploy/deploy-api.sh     # build, copy, migrate, restart
+bash deploy/deploy-web.sh     # build and upload to Cloudflare Pages (needs `wrangler login` once)
+```
+
+The API ships as bundled files, so the VM needs only Node and Postgres. The web app's origin must match `CORS_ORIGIN` in `/etc/cinerie/api.env`. Backups are nightly dumps on the same disk; copy them elsewhere before relying on them.
 
 ## Repository layout (monorepo)
 
@@ -35,7 +46,7 @@ cinerie/
 
 - **Workspaces:** pnpm workspaces over `app`, `landing` and `api`, set up in the technical-setup session. Expo in a pnpm monorepo needs care with Metro and hoisting (for example `node-linker=hoisted`); confirm when scaffolding.
 - **Shared code:** none to start. If the landing page or API later need shared types or tokens, add a `packages/` folder then.
-- **Hosting:** `app` web build and `landing` can each be a Railway service or a Cloudflare Pages site; `api` on Railway. See above.
+- **Hosting:** `app` web build on Cloudflare Pages; `landing` can be a Pages site too; `api` and Postgres on the Oracle VM. See above.
 
 ## Inside `app/` (source structure)
 

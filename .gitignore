@@ -1,0 +1,13 @@
+node_modules
+.expo
+dist
+web-build
+.env
+.env.*
+!.env*.example
+# app env files hold public values only
+!app/.env.development
+!app/.env.production
+api/.data
+*.log
+.DS_Store

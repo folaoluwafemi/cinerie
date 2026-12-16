@@ -1,38 +1,50 @@
 # Data sources
 
-Goal: the richest possible information on every movie and series: images, videos, cast, and detailed info on the people.
+Goal: rich information on every movie and series (posters, trailers, cast, people).
 
-## Primary: TMDB (The Movie Database)
+**Now:** TMDB is the only provider. **Requirement:** title data sits behind a swappable provider layer, so any source can be replaced or combined at any time.
 
-One API covers nearly everything we want:
+## TMDB: conditions we are accepting for now
 
-| Need | TMDB endpoint / field |
-|---|---|
-| Core info, genres, runtime, status, seasons | `/movie/{id}`, `/tv/{id}` |
-| Posters, backdrops, logos, stills | `/images` (append_to_response) |
-| Trailers, clips, teasers, featurettes | `/videos` (mostly YouTube keys) |
-| Cast and crew | `/credits`, `/aggregate_credits` (TV) |
-| Actor bio, birthday, birthplace, photos | `/person/{id}`, `/person/{id}/images` |
-| Actor filmography | `/person/{id}/combined_credits` |
-| Keywords and themes | `/keywords` |
-| Where to stream, by country | `/watch/providers` (JustWatch data) |
-| Similar and recommended titles | `/similar`, `/recommendations` |
-| Collections, networks, production companies | included in details |
+[API terms](https://www.themoviedb.org/api-terms-of-use), read 2026-12:
 
-Use `append_to_response` to fetch details, credits, images and videos in one call.
+- No use in connection with AI or ML applications.
+- Commercial use needs a written agreement.
+- Cache nothing for longer than 6 months.
+- Show the TMDB logo and the required notice.
+- TMDB can end access at any time, and all its content must then be purged.
 
-**Terms to check before launch:** TMDB is free for non-commercial use; commercial use needs a license and attribution ("This product uses the TMDB API but is not endorsed or certified by TMDB"), plus its logo. Confirm which side Cinerie falls on.
+This fits a private, non-commercial version with no AI. **Before adding an AI feature, charging money or launching publicly**, get TMDB's written permission or swap the provider.
 
-## Supplements (add only if needed)
+## Provider layer (in `api/`)
 
-- **OMDb**: IMDb/Rotten Tomatoes/Metacritic ratings. Cheap, small free tier.
-- **Wikipedia / Wikidata**: longer actor bios and trivia, openly licensed.
-- **TheTVDB**: deeper episode-level data for series.
-- **Trakt**: popularity and watch-history signals, and importing users' history.
-- **YouTube Data API**: official route for clips (see [features/clip-discovery.md](features/clip-discovery.md)).
+- One interface that every provider implements: search, popular titles, title details, cast, videos, images.
+- The app talks only to our API and never sees provider shapes, IDs or keys.
+- Every title and person has **our own ID**, with provider IDs (TMDB, IMDb, TheTVDB, Wikidata, TVmaze) in a mapping table. User data (watches, duels) points only at our IDs, so it survives a swap.
+- Provider content is cached separately from user data, tagged with its source and fetch date, so it can be expired or purged per provider.
+- Several providers can be active: a configured priority per field, later ones filling gaps.
+- Which providers are active is configuration, not code.
 
-## Approach
+## Cache and refresh
 
-- Store a normalised local copy of every title and person a user touches (Postgres); refresh periodically. Do not call TMDB on every page view.
-- Store image paths and video keys, not files. Serve images via TMDB's CDN or mirror to Cloudflare R2 if terms allow.
-- Keep the data layer behind our own interface so another source can be swapped in or merged.
+- Cache only titles and people that users have actually opened or logged. Never copy the whole catalogue.
+- A **weekly batch job** keeps the cache current. It asks TMDB's change lists (`/movie/changes`, `/tv/changes`, `/person/changes`; at most 14 days per query) which IDs changed since the last successful run, and refetches only those that are in our cache.
+- Series still in production are refetched every run, changed or not, so renewals and new episodes appear.
+- Anything not refreshed for 5 months is refetched or deleted, keeping us inside the 6-month cap.
+- The job spreads its requests out, respects rate limits and can resume after a failure.
+- The schedule is configuration, so it can run daily if a week is too stale.
+- Expiry and purge touch only cached provider content, never user data.
+
+## Alternatives, if we swap (checked 2026-12)
+
+| Source | Used for | Terms, as far as checked |
+|---|---|---|
+| TheTVDB | Movies, series, cast | Attribution required. Licence does **not** cover images or trailers ([terms](https://thetvdb.com/tos)). Pricing unconfirmed. |
+| Wikidata | ID mapping, facts, cast | CC0. No posters. |
+| TVmaze | Series only | Reported CC BY-SA. Image rights unclear. |
+| YouTube | Trailer embeds | API terms still to check. |
+| OMDb | Basic data | Non-commercial only. |
+
+## Posters
+
+No free source found that licenses the studios' artwork to us. TMDB serves posters and is used for them in the private version; rights need sorting out before a public or paid launch.

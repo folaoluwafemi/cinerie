@@ -47,14 +47,14 @@ Each feature has its own spec in [`context/features/`](context/features/).
 | Piece | Where |
 |---|---|
 | App | React Native (Expo), pnpm, feature-based folders: web first, mobile later, one codebase |
-| Title data | TMDB (images, videos, cast, actor details); see `context/data-sources.md` |
-| API server | Railway |
-| Web build | Railway (static export could move to Cloudflare Pages) |
-| Database | Postgres on Railway |
+| Title data | TMDB for now, behind a swappable provider layer; see `context/data-sources.md` |
+| API server | Oracle VM, behind a Cloudflare Tunnel |
+| Web build | Cloudflare Pages |
+| Database | Postgres on the same VM |
 | File/object storage | Cloudflare R2 |
 | Later | Move everything to an Oracle VM once stable |
 
-Railway is the choice because it is quick to set up and keeps migration to the Oracle VM straightforward (keep services containerised and config in env vars). Local development runs the backend and Postgres on the laptop.
+Deploy steps are in `context/architecture.md`. Local development runs the API and Postgres on the laptop.
 
 See [`context/architecture.md`](context/architecture.md).
 
@@ -69,6 +69,20 @@ A monorepo, one folder per part:
 | `app/` | React Native (Expo) app, with its UI design system in `app/design-system/` |
 | `landing/` | Landing page |
 | `api/` | Backend API |
+
+## Run it locally
+
+```bash
+pnpm install
+pnpm db start                 # local Postgres in api/.data (port 5433)
+cp api/.env.development.example api/.env.development  # set TMDB_API_READ_ACCESS_TOKEN, or TITLE_PROVIDER=mock
+pnpm --filter @cinerie/api migrate
+# accounts: unpack the macOS build of github.com/supabase/auth v2.199.0 into api/.data/gotrue/bin
+pnpm auth setup               # once
+pnpm auth start               # GoTrue on :9999 (keep running)
+pnpm api                      # API on :8787
+pnpm app                      # web app on :8081
+```
 
 ## Project knowledge base
 

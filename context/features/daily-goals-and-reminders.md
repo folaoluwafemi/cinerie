@@ -21,7 +21,7 @@ As a viewer with a long watch history, I want to log a manageable number each da
 
 ## Technical notes
 - Store goal, schedule and timezone per user.
-- A scheduled job (cron on Railway) checks who is due and sends reminders.
+- A scheduled job (cron on the VM) checks who is due and sends reminders.
 - Count today's logged titles in the user's timezone.
 
 ## Acceptance criteria

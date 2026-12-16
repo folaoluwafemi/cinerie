@@ -2,6 +2,24 @@
 
 Newest first. One entry per decision: what, why.
 
+## Accounts with GoTrue
+Self-hosted GoTrue replaces the temporary shared access code. Sign-in is email and password; anyone can create an account, and each sees only their own history. No email service yet, so addresses are unverified and passwords cannot be reset.
+
+## API and Postgres on the Oracle VM, not Railway
+The server already exists with a Cloudflare Tunnel, so the API and database go there and Railway is dropped. The API is bundled to plain files and run by systemd. A shared access token guards it until real sign-up exists. This replaces the Railway choice in the entry below.
+
+## Web app on Cloudflare Pages; separate local and production env configs
+The Expo web export is static, so it goes on Cloudflare Pages. The API and Postgres move to the VM (see the entry above). Env files are split into development and production (see architecture.md). The API reads TMDB with the Read Access Token (`TMDB_API_READ_ACCESS_TOKEN`).
+
+## MVP stack: Expo web + Hono API + plain-SQL Postgres
+First build is single-user and local. `app/` is Expo Router (web first) with the design-system foundation ported from `tokens.ts`. `api/` is Hono on Node with `pg` and one `schema.sql` (no ORM yet: five small tables, and plain SQL keeps the move to Railway or Oracle easy). Local Postgres runs from `api/.data` on port 5433 (`pnpm db start`). Title data goes through `api/src/providers` (`TITLE_PROVIDER=tmdb|mock`), so the app never sees a provider's shapes or ids. The `mock` provider lets the app run without a TMDB key. Dates are stored as from/to ranges with a precision label, parsed from free text in `app/src/tools/when.ts`.
+
+## TMDB first, behind a swappable provider layer
+TMDB alone for the private, non-commercial, no-AI version: it covers data, posters and trailers in one API. Title data must be modular so single or multiple providers can replace it at any time; user data points only at our own IDs. Revisit before any AI feature, revenue or public launch. Supersedes the entry below. See [data-sources.md](data-sources.md).
+
+## Combine several title-data sources instead of TMDB (superseded)
+TheTVDB for the catalogue, Wikidata for ID mapping and facts, TVmaze for extra series data, YouTube embeds for trailers. TMDB is dropped: its terms forbid use in connection with AI apps and require an agreement for commercial use. No chosen source licenses poster artwork, so posters are still open. See [data-sources.md](data-sources.md).
+
 ## Rank by head-to-head duels, not star ratings; one global ranking with filtered views
 Users pick which of two logged titles they like more. This replaces star ratings: stars are abstract and flatten to 4s, while a duel forces the user to recall both titles, which is the emotional pull. Reference: the duel modal in PhonoFilm. Details: new titles are placed by binary insertion (about log2(n) picks); endless duels are an optional game; pairs come from titles with close overall ranks; duels only use already-logged titles. There is one ranking across movies and series (it is the user's own taste, not per genre); "Movies" and "Series" are filtered views of it, never separate rankings. Movie vs series comparisons are not corrected for length. See [features/ranking-duels.md](features/ranking-duels.md).
 
@@ -76,3 +94,6 @@ Railway for API, web and Postgres (free month, fast setup). Cloudflare R2 for st
 
 ## Guided prompts over free-form notes
 A targeted question yields more useful signal for the taste algorithm than an arbitrary note. See [features/guided-reason-prompts.md](features/guided-reason-prompts.md).
+
+## Landing on Cloudflare Pages, images on R2
+The static landing page deploys to Cloudflare Pages from GitHub. Its posters and backdrops are served from the `cinerie-assets` R2 bucket, at `assets.cinerie.cc`. Serving our own copies is bound by TMDB's 6-month cache limit (see [data-sources.md](data-sources.md)).

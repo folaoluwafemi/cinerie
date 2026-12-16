@@ -9,7 +9,7 @@ Knowledge base for Cinerie. Drop anything relevant here so an agent or collabora
 - `architecture.md`: hosting and stack decisions.
 - `decisions.md`: short log of decisions made and why.
 - Sibling folders at the repo root: `../branding/` (brand story, identity, board, kit), `../app/` (the RN app; its UI design system is `../app/design-system/`), `../landing/` and `../api/`.
-- `data-sources.md`: where title data comes from (TMDB).
+- `data-sources.md`: where title data comes from (TMDB for now, swappable).
 - `features/`: one markdown file per feature, built from `features/_TEMPLATE.md`.
 
 ## Conventions

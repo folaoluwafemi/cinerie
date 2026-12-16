@@ -1,0 +1,19 @@
+[Unit]
+Description=Cinerie API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=cinerie
+WorkingDirectory=/opt/cinerie/api
+EnvironmentFile=/etc/cinerie/api.env
+ExecStart=/usr/bin/node index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

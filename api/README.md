@@ -1,3 +1,5 @@
 # api
 
-The Cinerie backend API (Railway, Postgres, Cloudflare R2). Not started yet. Framework and ORM are open questions in `../context/todos.md`.
+The Cinerie backend: Hono and Postgres, with title data behind `src/providers`. Runs on the Oracle VM.
+
+See the root `README.md` to run it and `context/architecture.md` to deploy it.

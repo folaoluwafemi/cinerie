@@ -1,0 +1,11 @@
+{
+  "name": "cinerie",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "app": "pnpm --filter @cinerie/app web",
+    "api": "pnpm --filter @cinerie/api dev",
+    "db": "bash api/scripts/db.sh",
+    "auth": "bash api/scripts/auth.sh"
+  }
+}
