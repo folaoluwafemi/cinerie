@@ -3,8 +3,7 @@
 const TMDB = 'https://image.tmdb.org/t/p/';
 // Empty: images come from TMDB. Set to the R2 public address (no trailing slash) to serve our copies,
 // after uploading them with scripts/upload-landing-assets.mjs. New posters need uploading again.
-// r2.dev is rate-limited: swap in a custom domain before real traffic.
-const ASSET_BASE = 'https://pub-8dab73e5241a4769a237cccfb02dbcfd.r2.dev';
+const ASSET_BASE = 'https://assets.cinerie.cc';
 const IMAGES = ASSET_BASE ? `${ASSET_BASE}/posters/` : TMDB;
 const P = {
   shawshank: ['The Shawshank Redemption', '9cqNxx0GxF0bflZmeSMuL5tnGzr'],
