@@ -30,11 +30,11 @@ $('[data-forgot]').forEach((el) => {
   el.innerHTML = shuffle(keys, 11).slice(0, 24).map((k, i) => pz(k, 'w342', lit.has(i) ? 'lit' : 'dim')).join('');
 });
 
-// Library rows
+// Library: genre rows. A heart marks your favourites.
 $('[data-seats]').forEach((el) => {
   const you = Number(el.dataset.you);
   el.innerHTML = el.dataset.seats.split(',').map((k, i) =>
-    `<figure class="${i === you ? 'you' : ''}"><div class="poster grade mag"><img src="${poster(k, 'w500')}" alt="${P[k][0]}" loading="lazy"><b class="cap">${P[k][0]}</b></div><figcaption class="mono">${i + 1}${i === you ? ' · yours' : ''}</figcaption></figure>`).join('');
+    `<figure class="${i === you ? 'you' : ''}"><div class="poster grade mag"><img src="${poster(k, 'w500')}" alt="${P[k][0]}" loading="lazy"><b class="cap">${P[k][0]}</b></div></figure>`).join('');
 });
 
 // Fan of posters
@@ -293,28 +293,9 @@ $('.reveal').forEach((el) => io.observe(el));
   layout();
 })();
 
-// ---------- 4 · WHY: the same film, with and without a reason ----------
-(() => {
-  const ticket = document.getElementById('ticket');
-  const btns = $('.seg button');
-  const set = (m) => { ticket.dataset.mode = m; btns.forEach((b) => b.classList.toggle('on', b.dataset.mode === m)); };
-  btns.forEach((b) => b.addEventListener('click', () => { touched = true; set(b.dataset.mode); }));
-  let touched = false;
-  // show the contrast once on its own, unless the visitor gets there first
-  const once = new IntersectionObserver((es) => {
-    if (es[0].isIntersecting) { once.disconnect(); setTimeout(() => { if (!touched) set('reason'); }, 2200); }
-  }, { threshold: 0.6 });
-  once.observe(ticket);
-})();
-
-// ---------- 5 · KEEP: tap a seat to make it yours ----------
+// ---------- 5 · KEEP: tap a poster to mark it a favourite ----------
 $('.seats').forEach((row) => row.addEventListener('click', (e) => {
-  const f = e.target.closest('figure'); if (!f) return;
-  $('figure', row).forEach((x) => {
-    x.classList.remove('you');
-    const c = x.querySelector('figcaption'); c.textContent = c.textContent.replace(' · yours', '');
-  });
-  f.classList.add('you'); f.querySelector('figcaption').textContent += ' · yours';
+  const f = e.target.closest('figure'); if (f) f.classList.toggle('you');
 }));
 
 // ---------- 6 · RECOMMEND: pick a mood, get a different title ----------

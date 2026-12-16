@@ -1,6 +1,10 @@
 // Poster paths from TMDB (image.tmdb.org). Shown via TMDB's CDN, with attribution in the footer.
 // Licensing for commercial use is still to be confirmed (context/data-sources.md).
 const TMDB = 'https://image.tmdb.org/t/p/';
+// Empty: images come from TMDB. Set to the R2 public address (no trailing slash) to serve our copies,
+// after uploading them with scripts/upload-landing-assets.mjs. New posters need uploading again.
+const ASSET_BASE = '';
+const IMAGES = ASSET_BASE ? `${ASSET_BASE}/posters/` : TMDB;
 const P = {
   shawshank: ['The Shawshank Redemption', '9cqNxx0GxF0bflZmeSMuL5tnGzr'],
   godfather: ['The Godfather', '3bhkrj58Vtu7enYsRolD1fZdja1'],
@@ -61,5 +65,5 @@ const BACKDROPS = {
   darkknight: 'cfT29Im5VDvjE0RpyKOSdCKZal7',
   inception: '8ZTVqvKDQ8emSGUEMjsS4yHAwrp',
 };
-const poster = (k, size = 'w342') => `${TMDB}${size}/${P[k][1]}.jpg`;
-const backdrop = (k) => `${TMDB}w1280/${BACKDROPS[k]}.jpg`;
+const poster = (k, size = 'w342') => `${IMAGES}${size}/${P[k][1]}.jpg`;
+const backdrop = (k) => `${IMAGES}w1280/${BACKDROPS[k]}.jpg`;
